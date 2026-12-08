@@ -1,0 +1,114 @@
+{
+  "shared": {
+    "paint": "Background painting for a small colour LCD virtual-pet game, wide 16:10 frame. Ink-and-gouache illustration with confident clean shapes, rich saturated colours, deep shadows and strong light, detailed and interesting at the sides and in the distance but calm in the middle. Seen from eye level slightly above. A flat open patch of ground fills the lower third of the frame and is left empty so a small character can stand on it; the far edge of that open ground sits a little below the middle of the frame, about three fifths of the way down. No characters, no animals, no creatures, no text, no border.",
+    "night": "Repaint this exact picture as the very same place at night. Keep the composition, the camera, the horizon line and every shape exactly as they are: every rock, plant, object and edge stays in the same place, the same size and the same outline, and the open ground stays empty. Change only the light and the colour: a deep blue moonlit night, low light, dark but readable, with shape and depth still visible, cool blue-violet shadows and soft silver moonlight on the tops of things. Ink-and-gouache painting, the same brushwork. No people, no animals, no text."
+  },
+  "jobs": [
+    {
+      "name": "canyon",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "prompt": "{paint} Scene: the floor of a wide desert canyon at midday under a huge deep cobalt-blue sky with a few crisp white clouds; the sky fills the upper part of the picture. Tall layered sandstone cliffs rise at the far left and far right edges, banded in rust red, terracotta and cream, with deep blue-violet shadows in their clefts. Far away on the horizon stand flat-topped mesas and square-sided buttes in hazy violet-blue. Tall green saguaro cacti with upturned arms, round prickly pear cacti and grey-green sagebrush grow at the sides, with a few rounded boulders and small pink and white desert flowers. The open floor in the middle is flat, smooth, pale cream and buff sand with faint wind ripples, much lighter than the rock walls, running back to the foot of the distant mesas. Clear sunlight from high on the left, crisp cool shadows. The mountains are all flat-topped mesas and sheer cliffs with level tops: no cone-shaped peaks, no smoke, no steam, no lava, no fire, no glowing cracks. No birds, no insects, no skulls, no bones, no people, no buildings, no roads."
+    },
+    {
+      "name": "canyon-b",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "prompt": "{paint} Scene: the floor of a wide desert canyon at midday, seen from a little above, as if standing on a low rise at the near end of the canyon floor: the distant horizon, where the far desert meets the sky, sits about two fifths of the way down the picture, and the flat open sand floor is seen clearly from above, its far edge about three fifths of the way down. Above it is a huge deep cobalt-blue sky with a few crisp white clouds; the sky fills the upper part of the picture. Tall layered sandstone cliffs rise at the far left and far right edges, banded in rust red, terracotta and cream, with deep blue-violet shadows in their clefts. Far away on the horizon stand flat-topped mesas and square-sided buttes in hazy violet-blue. Tall green saguaro cacti with upturned arms, round prickly pear cacti and grey-green sagebrush grow at the sides, with a few rounded boulders and small pink and white desert flowers. The open floor in the middle is flat, smooth, pale cream and buff sand with faint wind ripples, much lighter than the rock walls, running back to the foot of the distant mesas. Clear sunlight from high on the left, crisp cool shadows. The mountains are all flat-topped mesas and sheer cliffs with level tops: no cone-shaped peaks, no smoke, no steam, no lava, no fire, no glowing cracks. No birds, no insects, no skulls, no bones, no people, no buildings, no roads."
+    },
+    {
+      "name": "playroom",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "prompt": "{paint} Scene: a child's playroom seen from low down, close to the floor, as a small toy would see it. Warm honey-coloured wooden floorboards run straight away from us toward a pale sage-green painted wall with a white skirting board; the line where the floor meets the wall is a little below the middle of the picture. In the middle of the floor lies a large round woven rug in cream with bands of red, blue and yellow, flat and empty. At the left, a low tumbled heap of plain painted wooden building blocks, cubes, cylinders and arches in red, blue, yellow and green, with no letters or pictures on them. At the right, a painted wooden toy chest with its lid closed, a few loose wax crayons lying on the floor beside it, and a plump striped floor cushion. At the back, a tall window with a white wooden frame and pale curtains shows only blue sky and the green leaves of a tree outside, and throws bright sunlight in long slanted rectangles across the floorboards. Rich warm wood, clean primary colours, deep soft shadows under the chest and the blocks. Nothing else in the room: no toy train and no track, no rocket, no piano or keyboard, no telephone, no radio, no record player, no lamp of any kind, no kite, no balloon, no stuffed toys or plush animals of any kind, no dolls, no ferris wheel, no fireworks, no clock, no posters or pictures on the wall, nothing hanging from the ceiling or in the window, no letters, numbers or writing anywhere."
+    },
+    {
+      "name": "playroom-b",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "prompt": "{paint} Scene: a child's playroom seen from low down, close to the floor, as a small toy would see it, the camera level and looking straight ahead, not tilted down: the floorboards run toward a vanishing point about two fifths of the way down the picture, and the line where the floor meets the back wall is about three fifths of the way down, so the wall, the window and the toys fill the upper part of the picture. Warm honey-coloured wooden floorboards run straight away from us toward a pale sage-green painted wall with a white skirting board. In the middle of the floor lies a large round woven rug in cream with bands of red, blue and yellow, flat and empty. At the left, a low tumbled heap of plain painted wooden building blocks, cubes, cylinders and arches in red, blue, yellow and green, with no letters or pictures on them. At the right, a painted wooden toy chest with its lid closed, a few loose wax crayons lying on the floor beside it, and a plump striped floor cushion. At the back, a tall window with a white wooden frame and pale curtains shows only blue sky and the green leaves of a tree outside, and throws bright sunlight in long slanted rectangles across the floorboards. Rich warm wood, clean primary colours, deep soft shadows under the chest and the blocks. Nothing else in the room: no toy train and no track, no rocket, no piano or keyboard, no telephone, no radio, no record player, no lamp of any kind, no kite, no balloon, no stuffed toys or plush animals of any kind, no dolls, no ferris wheel, no fireworks, no clock, no posters or pictures on the wall, nothing hanging from the ceiling or in the window, no letters, numbers or writing anywhere."
+    },
+    {
+      "name": "playroom-c",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "prompt": "{paint} Scene: a child's playroom seen from very low down, the camera resting just above the floorboards and looking level across a wide room toward the far wall, which is quite far away. The warm honey-coloured wooden floorboards are strongly foreshortened, running away from us in long thin lines, and the line where the floor meets the far wall is about three fifths of the way down the picture. Above that line the pale sage-green painted wall with a white skirting board fills the middle of the picture, with a tall window in a white wooden frame whose sill is about halfway up the picture; pale curtains hang at its sides and it shows only blue sky and the green leaves of a tree outside. Bright sunlight from the window falls in long slanted rectangles across the floorboards. Against the wall at the left, a low tumbled heap of plain painted wooden building blocks, cubes, cylinders and arches in red, blue, yellow and green, with no letters or pictures on them, seen almost from the side. Against the wall at the right, a painted wooden toy chest with its lid closed, and a plump striped floor cushion; a few loose wax crayons lie on the floor near it. A round woven rug in cream with bands of red, blue and yellow lies flat on the floor near the far wall, seen as a thin flat oval. The floor in the front half of the picture is plain, empty floorboards. Rich warm wood, clean primary colours, deep soft shadows under the chest and the blocks. Nothing else in the room: no toy train and no track, no rocket, no piano or keyboard, no telephone, no radio, no record player, no lamp of any kind, no kite, no balloon, no stuffed toys or plush animals of any kind, no dolls, no ferris wheel, no fireworks, no clock, no posters or pictures on the wall, nothing hanging from the ceiling or in the window, no letters, numbers or writing anywhere."
+    },
+    {
+      "name": "meadow-night-edit",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "images": [
+        "../src/graded/meadow-ref.jpg"
+      ],
+      "prompt": "{night} This is a hilltop meadow: the sky becomes deep night blue with a plain pale full moon high in the open sky at the upper right and a scattering of small plain stars; the clouds become dark blue-grey with silver moonlit edges; the hills become deep blue-green; the dirt ground in front becomes a cool dim blue-grey lit softly by the moon. No shooting stars, no ringed planets, no lanterns, no fire, no lamps, no glowing insects."
+    },
+    {
+      "name": "toadstools-night-edit",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "images": [
+        "../src/graded/toadstools-ref.jpg"
+      ],
+      "prompt": "{night} This is a clearing in a wood of giant toadstools: the shafts of sunlight become faint pale-blue moonbeams; the leaves become deep emerald and blue-black; the toadstool caps stay red but dark, with their pale spots catching the moonlight; the mossy floor becomes a dim cool green. No shooting stars, no lanterns, no fire, no lamps, no glowing insects."
+    },
+    {
+      "name": "cove-night-edit",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "images": [
+        "../src/graded/cove-ref.jpg"
+      ],
+      "prompt": "{night} This is a sandy cove: the sky becomes deep night blue with a plain pale full moon in the open sky at the upper right and a scattering of small plain stars; the sea becomes deep blue-teal with a silver path of moonlight on the water and pale moonlit surf where the waves break; the sand becomes a cool dim silver-grey. No shooting stars, no ringed planets, no lighthouse, no lanterns, no fire, no lamps."
+    },
+    {
+      "name": "cavern-night-edit",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "images": [
+        "../src/graded/cavern-ref.jpg"
+      ],
+      "prompt": "{night} This is a crystal cavern: the opening at the upper left shows a dark blue night sky with faint moonlight instead of sunshine, and the sunbeam is gone; the violet and mint crystals glow softly from within and their glow reflects in the still pool; the rock walls and the stone floor become deep blue-violet and dim. No lanterns, no fire, no lamps, no torches."
+    },
+    {
+      "name": "canyon-night-edit",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "images": [
+        "../src/graded/canyon-ref.jpg"
+      ],
+      "prompt": "{night} This is a desert canyon: the huge sky becomes deep night blue with a plain pale full moon and many small plain stars; the red rock walls become deep rust and violet in shadow with cool moonlit edges; the sand floor becomes a dim cool blue-grey. No shooting stars, no ringed planets, no lanterns, no campfire, no fire, no lamps."
+    },
+    {
+      "name": "playroom-night-edit",
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "images": [
+        "../src/graded/playroom-ref.jpg"
+      ],
+      "prompt": "{night} This is a child's playroom: the window shows a deep blue night sky with a plain pale moon, and pale blue moonlight falls through it in long slanted rectangles across the floorboards; the rest of the room is dim and cool blue, the wood and the toys still recognisable. Every lamp in the room is off and there is no lamp; no night light, no candles, no lanterns, no fire, no glowing toys."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "shared": {
+    "toy": "an original handheld virtual-pet keychain toy that does not exist as a product. Its shell is glossy injection-moulded teal plastic with a soft squircle river-pebble silhouette, generous fillets and a crowned front, with a cream satin faceplate set into it. It has a wide landscape colour LCD screen (16:10) under a slightly domed clear lens with a thin black border and a cream bezel; the screen shows a cute round tomato-red cel-shaded monster with two small mustard nub horns standing in a richly painted meadow with hills and a blue sky. It has twelve soft silicone rubber keys in three colour groups (coral, mustard yellow, grape purple), each key printed with one short word in dark rounded lettering in sentence case: Feed, Treat, Wash, Sleep, Play, Bubbles, Dance, Trick, Monster, Scene, Charms, Photo. A moulded loop at the top right corner holds a bright steel ball chain with a small split ring carrying three charms: a glossy red strawberry, a translucent pink acrylic heart and a tiny cream-and-coral mushroom",
+    "photo": "Hyperrealistic studio product photograph, 85 mm macro lens, large softbox reflections sliding over the gloss, crisp moulded part lines, tiny screws, subtle fingerprints and fine dust, soft contact shadow on a sheet of warm peach paper. Premium collectible toy industrial design, award-winning, beautiful, colourful, tactile. No brand names, no logos, no text in capital letters, no people, no hands.",
+    "cel": "stylised 3D cel shading with two flat tones per colour, a bold dark ink outer contour and finer inner lines, big simple oval eyes with one white glint, a tiny mouth, rosy cheeks, stubby arm nubs and two little feet",
+    "paint": "Background painting for a small colour LCD virtual-pet game, wide 16:10 frame. Ink-and-gouache illustration with confident clean shapes, rich saturated colours, deep shadows and strong warm light, detailed and interesting at the sides and in the distance but calm in the middle. Seen from eye level slightly above. A flat open patch of ground fills the lower third of the frame and is left empty so a small character can stand on it. No characters, no animals, no creatures, no text, no border."
+  },
+  "jobs": [
+    {
+      "name": "device-a-tall",
+      "size": { "width": 1536, "height": 1536 },
+      "prompt": "{photo} Three-quarter front view of {toy}. Proportions of a chunky pocket pager held upright: about 85 mm wide, 105 mm tall and 22 mm thick. The wide screen sits across the top half; below it the twelve keys form a neat grid of three rows of four rounded-rectangle keys, the top row coral, the middle row mustard, the bottom row grape."
+    },
+    {
+      "name": "device-b-wide",
+      "size": { "width": 1536, "height": 1536 },
+      "prompt": "{photo} Three-quarter front view of {toy}. A landscape pebble: about 112 mm wide, 82 mm tall and 22 mm thick. The wide screen sits in the upper middle; below it the twelve keys sit in two gently curved rows of six pill-shaped keys that follow the curve of the shell."
+    },
+    {
+      "name": "device-c-arc",
+      "size": { "width": 1536, "height": 1536 },
+      "prompt": "{photo} Straight-on front view, very slightly from above, of {toy}. A plump rounded-square pebble about 96 mm wide and 104 mm tall. The wide screen sits in a raised cream bezel island at the top; the twelve keys are arranged in three colour-grouped clusters of four on a recessed cream key deck, with tight even gaps and a tiny embossed dot on the middle key of each cluster. A thin polished steel trim ring runs around the screen lens."
+    },
+    {
+      "name": "device-d-hero",
+      "size": { "width": 1920, "height": 1280 },
+      "prompt": "{photo} Dramatic low three-quarter hero shot with shallow depth of field of {toy}. Tall pocket-pager proportions, about 85 mm wide and 105 mm tall, keys in three rows of four. The toy hangs from its chain in front of the peach paper, turned slightly, the charms swinging, the glossy teal catching a long soft highlight, the screen glowing softly."
+    },
+    {
+      "name": "creatures-a",
+      "size": { "width": 2048, "height": 1280 },
+      "prompt": "Character design sheet: a line-up of eight original tiny round monsters for a pocket virtual-pet toy, each a different species, all in one consistent style: {cel}. Each stands on a small soft ground shadow on a plain warm cream background, evenly spaced in two rows of four, front three-quarter view, all about the same size. 1: a round tomato-red monster with two small mustard nub horns and a cream belly patch. 2: a teal water-drop shaped slime monster with a curled tip on top. 3: a moss-green pebble monster with a two-leaf sprout growing from its head. 4: a lavender fluffy puffball monster with two short stalks ending in round pom-poms. 5: a slate-blue rock monster with three small pale crystal nubs on its head. 6: a cream mushroom monster wearing a coral cap with pale spots. 7: a peach bean-shaped monster with a single short spiral horn and a stubby tail. 8: a white cloud-puff monster with a swirl cowlick. Rich saturated colours, charming, very simple rounded shapes that read at tiny size. No text, no labels, no numbers."
+    },
+    {
+      "name": "creatures-b-poses",
+      "size": { "width": 2048, "height": 1280 },
+      "prompt": "Animation concept sheet for one tiny round tomato-red monster with two small mustard nub horns and a cream belly patch, drawn eight times in a grid in one consistent style: {cel}. Poses: eating a blue berry with puffed cheeks; licking a striped lolly; sitting in a heap of soap foam being scrubbed, one eye shut; asleep with a small sleep bubble; headbutting a striped beach ball; jumping to pop floating soap bubbles; dancing on one foot with arms up; doing a handstand. Plain warm cream background, small soft ground shadows, rich saturated colours. No text, no labels."
+    },
+    {
+      "name": "bg-meadow",
+      "size": { "width": 1920, "height": 1200 },
+      "prompt": "{paint} Scene: a sunny meadow on a hilltop, rolling green hills behind, a crooked wooden fence and tall grass with small blue and pink flowers at the sides, a big leafy tree at the left edge, puffy clouds in a deep blue sky."
+    },
+    {
+      "name": "bg-mushroom-wood",
+      "size": { "width": 1920, "height": 1200 },
+      "prompt": "{paint} Scene: a clearing in an old forest with giant red and cream toadstools at the sides, mossy roots and ferns, shafts of light falling through dark green leaves, a soft mossy floor."
+    },
+    {
+      "name": "bg-beach",
+      "size": { "width": 1920, "height": 1200 },
+      "prompt": "{paint} Scene: a small sandy cove at midday, turquoise sea with gentle waves behind, striped rocks and a leaning palm at one side, shells and a sandcastle at the other, bright sky with a few clouds."
+    },
+    {
+      "name": "bg-crystal-cave",
+      "size": { "width": 1920, "height": 1200 },
+      "prompt": "{paint} Scene: the inside of a cosy cave with clusters of glowing violet and mint crystals at the sides, a still pool reflecting them in the background, smooth stone floor, warm light coming in from an opening at the upper left."
+    },
+    {
+      "name": "charms",
+      "size": { "width": 1920, "height": 1440 },
+      "prompt": "Hyperrealistic macro product photograph, seen from above, of twelve small collectible keychain charms laid out in a tidy grid of four by three on warm peach paper, each about 20 mm tall and each hanging from its own tiny steel jump ring and a short length of steel ball chain. The charms: a glossy red plastic strawberry; a translucent pink acrylic heart; a cream-and-coral mushroom; a green enamel four-leaf clover with a gold rim; a faceted mint gem cast in clear resin; a white dice with coral pips; a tiny brass key; a pink-frosted donut with sprinkles; an enamel rainbow arch; a yellow rubber duck; a pearly scallop seashell; a tiny figure of a round tomato-red monster with two mustard nub horns. Soft studio light, soft shadows, rich colour, premium toy quality. No text, no labels, no logos."
+    }
+  ]
+}

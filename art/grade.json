@@ -1,0 +1,963 @@
+{
+  "about": "Per-scene grade parameters for tools/art/grade.mjs. Hues are OKLCh degrees (red ~29, orange ~55, amber ~75, yellow ~110, green ~142, cyan ~195, blue ~264, violet ~300, magenta ~328); a,b offsets are OKLab. Rules: hue/width select a hue window, minC/maxC gate chroma, L gates lightness, rect is a soft region in picture fractions. Ground rules are applied before the global chroma gain (chroma.gain), so a ground rule of 0.75 with a gain of 1.18 nets about 0.88.",
+  "scenes": {
+    "meadow": {
+      "source": "meadow.png",
+      "day": {
+        "neutral": {
+          "shadows": 0.6,
+          "mids": 0.6,
+          "highlights": 1,
+          "protect": 0.8
+        },
+        "hues": [
+          {
+            "note": "yellow-green grass and leaves to true green",
+            "hue": 112,
+            "width": 34,
+            "minC": 0.05,
+            "rotate": 26,
+            "chroma": 1.08,
+            "lightMul": 0.95
+          },
+          {
+            "note": "orange dirt to warm umber earth",
+            "hue": 66,
+            "width": 22,
+            "minC": 0.05,
+            "rotate": -4,
+            "chroma": 0.84,
+            "lightMul": 0.86
+          },
+          {
+            "note": "deepen the sky toward cobalt",
+            "hue": 262,
+            "width": 30,
+            "minC": 0.06,
+            "rotate": 0,
+            "chroma": 1.12,
+            "lightMul": 1
+          },
+          {
+            "note": "pink and blue flowers stay saturated",
+            "hue": 0,
+            "width": 25,
+            "minC": 0.1,
+            "chroma": 1.12
+          }
+        ],
+        "tone": {
+          "blackPct": 0.4,
+          "whitePct": 99.6,
+          "black": 0.1,
+          "white": 0.99,
+          "gamma": 1.06,
+          "contrast": 0.22
+        },
+        "split": {
+          "shadows": [
+            -0.012,
+            -0.03
+          ],
+          "mids": [
+            -0.004,
+            -0.008
+          ],
+          "highlights": [
+            0,
+            0
+          ]
+        },
+        "chroma": {
+          "gain": 1.18,
+          "vibrance": 0.35,
+          "accentFrom": 0.15,
+          "accentGain": 1.06,
+          "deepen": 0.02
+        },
+        "clarity": [
+          {
+            "radius": 30,
+            "amount": 0.3,
+            "limit": 0.08
+          },
+          {
+            "radius": 4,
+            "amount": 0.18,
+            "limit": 0.04
+          }
+        ]
+      },
+      "night": {
+        "tone": {
+          "radius": 20,
+          "lift": 0.14,
+          "gain": 0.55,
+          "gamma": 1.3,
+          "shoulder": [
+            0.55,
+            0.5
+          ],
+          "detail": 0.9,
+          "sky": 0.35
+        },
+        "chroma": 0.45,
+        "tint": {
+          "split": [
+            0.25,
+            0.6
+          ],
+          "shadows": [
+            -0.004,
+            -0.06
+          ],
+          "lights": [
+            -0.015,
+            -0.055
+          ]
+        },
+        "sky": {
+          "hue": 262,
+          "width": 40,
+          "minC": 0.05,
+          "L": [
+            0.3,
+            1
+          ],
+          "rect": [
+            0,
+            0,
+            1,
+            0.55
+          ]
+        },
+        "moon": {
+          "x": 0.47,
+          "y": 0.21,
+          "r": 0.024,
+          "halo": 0.22
+        },
+        "stars": {
+          "count": 90,
+          "maxY": 0.45,
+          "seed": 11
+        },
+        "clouds": {
+          "maxC": 0.07,
+          "L": [
+            0.6,
+            1.1
+          ],
+          "rect": [
+            0.28,
+            0,
+            1,
+            0.4
+          ]
+        }
+      }
+    },
+    "toadstools": {
+      "source": "toadstools.png",
+      "day": {
+        "neutral": {
+          "shadows": 0.5,
+          "mids": 0.6,
+          "highlights": 1,
+          "protect": 0.8
+        },
+        "hues": [
+          {
+            "note": "olive moss and leaves to emerald",
+            "hue": 110,
+            "width": 36,
+            "minC": 0.04,
+            "rotate": 32,
+            "chroma": 1.25,
+            "lightMul": 0.92
+          },
+          {
+            "note": "toadstool caps to true red, deeper",
+            "hue": 35,
+            "width": 18,
+            "minC": 0.08,
+            "rotate": -6,
+            "chroma": 1.15,
+            "lightMul": 0.96
+          },
+          {
+            "note": "cream stems and spots less yellow",
+            "hue": 75,
+            "width": 20,
+            "maxC": 0.1,
+            "chroma": 0.7
+          },
+          {
+            "note": "purple flowers stay rich",
+            "hue": 310,
+            "width": 30,
+            "minC": 0.06,
+            "chroma": 1.15
+          }
+        ],
+        "tone": {
+          "blackPct": 0.4,
+          "whitePct": 99.7,
+          "black": 0.13,
+          "white": 0.98,
+          "gamma": 1,
+          "contrast": 0.22
+        },
+        "split": {
+          "shadows": [
+            -0.025,
+            -0.012
+          ],
+          "mids": [
+            -0.008,
+            0
+          ],
+          "highlights": [
+            0,
+            0
+          ]
+        },
+        "chroma": {
+          "gain": 1.18,
+          "vibrance": 0.35,
+          "accentFrom": 0.14,
+          "accentGain": 1.06,
+          "deepen": 0.02
+        },
+        "clarity": [
+          {
+            "radius": 30,
+            "amount": 0.3,
+            "limit": 0.08
+          },
+          {
+            "radius": 4,
+            "amount": 0.18,
+            "limit": 0.04
+          }
+        ]
+      },
+      "night": {
+        "tone": {
+          "radius": 20,
+          "lift": 0.12,
+          "gain": 0.52,
+          "gamma": 1.3,
+          "shoulder": [
+            0.55,
+            0.5
+          ],
+          "detail": 0.9,
+          "sky": 0
+        },
+        "chroma": 0.45,
+        "tint": {
+          "split": [
+            0.25,
+            0.6
+          ],
+          "shadows": [
+            -0.008,
+            -0.065
+          ],
+          "lights": [
+            -0.012,
+            -0.06
+          ]
+        },
+        "hues": [
+          {
+            "hue": 30,
+            "width": 20,
+            "minC": 0.1,
+            "keepColour": 0.35
+          }
+        ]
+      }
+    },
+    "cove": {
+      "source": "cove.png",
+      "day": {
+        "neutral": {
+          "shadows": 0.5,
+          "mids": 0.6,
+          "highlights": 1,
+          "protect": 0.8
+        },
+        "hues": [
+          {
+            "note": "orange sand to pale gold-cream",
+            "hue": 68,
+            "width": 26,
+            "minC": 0.04,
+            "rotate": 8,
+            "chroma": 0.8,
+            "lightMul": 1.03
+          },
+          {
+            "note": "sea to turquoise",
+            "hue": 214,
+            "width": 30,
+            "minC": 0.04,
+            "rotate": -16,
+            "chroma": 1.5
+          },
+          {
+            "note": "palm and leaves to green",
+            "hue": 112,
+            "width": 32,
+            "minC": 0.05,
+            "rotate": 22,
+            "chroma": 1.2
+          },
+          {
+            "note": "hibiscus and starfish stay hot",
+            "hue": 33,
+            "width": 18,
+            "minC": 0.12,
+            "chroma": 1.1
+          },
+          {
+            "note": "red pennant to plain yellow like the other two (no flag reading)",
+            "hue": 28,
+            "width": 40,
+            "minC": 0.08,
+            "rect": [
+              0.905,
+              0.365,
+              0.952,
+              0.402
+            ],
+            "feather": 0.003,
+            "rotate": 72,
+            "lightMul": 1.35,
+            "chroma": 1.3
+          }
+        ],
+        "tone": {
+          "blackPct": 0.4,
+          "whitePct": 99.4,
+          "black": 0.1,
+          "white": 0.995,
+          "gamma": 1,
+          "contrast": 0.2
+        },
+        "split": {
+          "shadows": [
+            -0.015,
+            -0.03
+          ],
+          "mids": [
+            -0.004,
+            -0.006
+          ],
+          "highlights": [
+            0,
+            0
+          ]
+        },
+        "chroma": {
+          "gain": 1.24,
+          "vibrance": 0.35,
+          "accentFrom": 0.15,
+          "accentGain": 1.06,
+          "deepen": 0.015
+        },
+        "clarity": [
+          {
+            "radius": 30,
+            "amount": 0.25,
+            "limit": 0.08
+          },
+          {
+            "radius": 4,
+            "amount": 0.16,
+            "limit": 0.04
+          }
+        ]
+      },
+      "night": {
+        "tone": {
+          "radius": 20,
+          "lift": 0.14,
+          "gain": 0.44,
+          "gamma": 1.4,
+          "shoulder": [
+            0.5,
+            0.5
+          ],
+          "detail": 0.9,
+          "sky": 0.35
+        },
+        "chroma": 0.45,
+        "tint": {
+          "split": [
+            0.25,
+            0.6
+          ],
+          "shadows": [
+            -0.004,
+            -0.06
+          ],
+          "lights": [
+            -0.015,
+            -0.055
+          ]
+        },
+        "sky": {
+          "hue": 255,
+          "width": 40,
+          "minC": 0.06,
+          "L": [
+            0.3,
+            1
+          ],
+          "rect": [
+            0.33,
+            0,
+            1,
+            0.36
+          ]
+        },
+        "moon": {
+          "x": 0.53,
+          "y": 0.1,
+          "r": 0.03,
+          "halo": 0.24
+        },
+        "stars": {
+          "count": 70,
+          "maxY": 0.34,
+          "seed": 5
+        },
+        "glows": [
+          {
+            "note": "moonlit surf",
+            "minL": 0.8,
+            "maxC": 0.05,
+            "L": [
+              0.82,
+              1.1
+            ],
+            "rect": [
+              0.27,
+              0.38,
+              1,
+              0.6
+            ],
+            "keep": 0.6,
+            "soften": 1.5
+          }
+        ],
+        "glowLevel": 0.8,
+        "glowChroma": 0.4,
+        "clouds": {
+          "maxC": 0.07,
+          "L": [
+            0.6,
+            1.1
+          ],
+          "rect": [
+            0.42,
+            0,
+            1,
+            0.34
+          ]
+        }
+      }
+    },
+    "cavern": {
+      "source": "cavern.png",
+      "day": {
+        "neutral": {
+          "shadows": 0.4,
+          "mids": 0.5,
+          "highlights": 0.9,
+          "protect": 0.85
+        },
+        "hues": [
+          {
+            "note": "orange rock and floor to dusky violet-mauve stone",
+            "hue": 45,
+            "width": 36,
+            "minC": 0.03,
+            "rotate": -60,
+            "chroma": 0.62
+          },
+          {
+            "note": "amber sunlight to pale gold",
+            "hue": 86,
+            "width": 16,
+            "minC": 0.04,
+            "rotate": -4,
+            "chroma": 0.85
+          },
+          {
+            "note": "ivy and moss to green",
+            "hue": 116,
+            "width": 22,
+            "minC": 0.08,
+            "rotate": 24,
+            "chroma": 1.05
+          },
+          {
+            "note": "violet crystals richer",
+            "hue": 315,
+            "width": 28,
+            "minC": 0.08,
+            "chroma": 1.2
+          },
+          {
+            "note": "mint crystals and pool to mint-teal",
+            "hue": 175,
+            "width": 40,
+            "minC": 0.03,
+            "rotate": -6,
+            "chroma": 1.5
+          }
+        ],
+        "tone": {
+          "blackPct": 0.4,
+          "whitePct": 99.7,
+          "black": 0.13,
+          "white": 0.98,
+          "gamma": 1.08,
+          "contrast": 0.2
+        },
+        "split": {
+          "shadows": [
+            0.018,
+            -0.04
+          ],
+          "mids": [
+            0.006,
+            -0.012
+          ],
+          "highlights": [
+            0,
+            0
+          ]
+        },
+        "chroma": {
+          "gain": 1.18,
+          "vibrance": 0.35,
+          "accentFrom": 0.15,
+          "accentGain": 1.08,
+          "deepen": 0.015
+        },
+        "clarity": [
+          {
+            "radius": 30,
+            "amount": 0.3,
+            "limit": 0.08
+          },
+          {
+            "radius": 4,
+            "amount": 0.18,
+            "limit": 0.04
+          }
+        ]
+      },
+      "night": {
+        "tone": {
+          "radius": 20,
+          "lift": 0.14,
+          "gain": 0.55,
+          "gamma": 1.3,
+          "shoulder": [
+            0.55,
+            0.5
+          ],
+          "detail": 0.9,
+          "sky": 0
+        },
+        "chroma": 0.45,
+        "tint": {
+          "split": [
+            0.25,
+            0.6
+          ],
+          "shadows": [
+            0.006,
+            -0.065
+          ],
+          "lights": [
+            -0.008,
+            -0.05
+          ]
+        },
+        "glows": [
+          {
+            "note": "violet crystals",
+            "hue": 315,
+            "width": 30,
+            "minC": 0.1,
+            "L": [
+              0.45,
+              1.1
+            ],
+            "keep": 1,
+            "soften": 2
+          },
+          {
+            "note": "mint crystals",
+            "hue": 165,
+            "width": 30,
+            "minC": 0.08,
+            "L": [
+              0.5,
+              1.1
+            ],
+            "keep": 1,
+            "soften": 2
+          }
+        ],
+        "glowLevel": 0.95,
+        "glowChroma": 1.1,
+        "bloom": {
+          "radius": 26,
+          "amount": 0.5
+        }
+      }
+    },
+    "canyon": {
+      "source": "canyon-b.png",
+      "day": {
+        "neutral": {
+          "shadows": 0.5,
+          "mids": 0.6,
+          "highlights": 1,
+          "protect": 0.8
+        },
+        "hues": [
+          {
+            "note": "sand floor to pale buff, less orange",
+            "hue": 72,
+            "width": 22,
+            "minC": 0.03,
+            "maxC": 0.12,
+            "L": [
+              0.7,
+              1
+            ],
+            "rotate": 4,
+            "chroma": 0.8
+          },
+          {
+            "note": "rock bands to rust",
+            "hue": 42,
+            "width": 26,
+            "minC": 0.05,
+            "rotate": -8,
+            "chroma": 1.2,
+            "lightMul": 0.95
+          },
+          {
+            "note": "cacti and sage to green",
+            "hue": 106,
+            "width": 30,
+            "minC": 0.03,
+            "rotate": 30,
+            "chroma": 1.1
+          },
+          {
+            "note": "keep the cobalt: hold its hue at the blue cusp and its lightness, where sRGB allows the most chroma",
+            "hue": 263,
+            "width": 30,
+            "minC": 0.08,
+            "chroma": 1.04,
+            "rotate": 1,
+            "lightMul": 1.14
+          }
+        ],
+        "tone": {
+          "blackPct": 0.4,
+          "whitePct": 99.5,
+          "black": 0.1,
+          "white": 0.99,
+          "gamma": 1.04,
+          "contrast": 0.2
+        },
+        "split": {
+          "shadows": [
+            0.008,
+            -0.04
+          ],
+          "mids": [
+            0,
+            -0.006
+          ],
+          "highlights": [
+            0,
+            0
+          ]
+        },
+        "chroma": {
+          "gain": 1.18,
+          "vibrance": 0.35,
+          "accentFrom": 0.15,
+          "accentGain": 1.05,
+          "deepen": 0.015
+        },
+        "clarity": [
+          {
+            "radius": 30,
+            "amount": 0.25,
+            "limit": 0.08
+          },
+          {
+            "radius": 4,
+            "amount": 0.16,
+            "limit": 0.04
+          }
+        ]
+      },
+      "night": {
+        "tone": {
+          "radius": 20,
+          "lift": 0.14,
+          "gain": 0.44,
+          "gamma": 1.4,
+          "shoulder": [
+            0.5,
+            0.5
+          ],
+          "detail": 0.9,
+          "sky": 0.4
+        },
+        "chroma": 0.45,
+        "tint": {
+          "split": [
+            0.25,
+            0.6
+          ],
+          "shadows": [
+            -0.004,
+            -0.06
+          ],
+          "lights": [
+            -0.015,
+            -0.055
+          ]
+        },
+        "sky": {
+          "hue": 263,
+          "width": 40,
+          "minC": 0.06,
+          "L": [
+            0.25,
+            1
+          ],
+          "rect": [
+            0.15,
+            0,
+            0.85,
+            0.48
+          ]
+        },
+        "moon": {
+          "x": 0.71,
+          "y": 0.31,
+          "r": 0.03,
+          "halo": 0.22
+        },
+        "stars": {
+          "count": 150,
+          "maxY": 0.46,
+          "seed": 3
+        },
+        "clouds": {
+          "maxC": 0.07,
+          "L": [
+            0.6,
+            1.1
+          ],
+          "rect": [
+            0.15,
+            0,
+            0.9,
+            0.4
+          ]
+        }
+      }
+    },
+    "playroom": {
+      "source": "playroom-c.png",
+      "day": {
+        "neutral": {
+          "shadows": 0.5,
+          "mids": 0.6,
+          "highlights": 1,
+          "protect": 0.8
+        },
+        "hues": [
+          {
+            "note": "orange floorboards to honey oak",
+            "hue": 64,
+            "width": 24,
+            "minC": 0.04,
+            "rotate": 10,
+            "chroma": 0.86,
+            "lightMul": 1.03
+          },
+          {
+            "note": "sunlit wood to warm white-gold (centred where the cast removal leaves it, and turned back from the wall's green)",
+            "hue": 104,
+            "width": 26,
+            "minC": 0.03,
+            "L": [
+              0.8,
+              1.01
+            ],
+            "rotate": -18,
+            "chroma": 0.65
+          },
+          {
+            "note": "olive wall to sage green (not the sunlit floor, which is brighter)",
+            "hue": 115,
+            "width": 26,
+            "minC": 0.03,
+            "L": [
+              -0.1,
+              0.8
+            ],
+            "rotate": 26,
+            "chroma": 1.15
+          },
+          {
+            "note": "primary red stays red",
+            "hue": 30,
+            "width": 14,
+            "minC": 0.12,
+            "chroma": 1.2
+          },
+          {
+            "note": "primary blue stays blue",
+            "hue": 258,
+            "width": 24,
+            "minC": 0.06,
+            "chroma": 1.2
+          }
+        ],
+        "tone": {
+          "blackPct": 0.4,
+          "whitePct": 99.6,
+          "black": 0.09,
+          "white": 0.99,
+          "gamma": 1.05,
+          "contrast": 0.2
+        },
+        "split": {
+          "shadows": [
+            -0.006,
+            -0.025
+          ],
+          "mids": [
+            0,
+            -0.004
+          ],
+          "highlights": [
+            0,
+            0
+          ]
+        },
+        "chroma": {
+          "gain": 1.18,
+          "vibrance": 0.35,
+          "accentFrom": 0.15,
+          "accentGain": 1.06,
+          "deepen": 0.02
+        },
+        "clarity": [
+          {
+            "radius": 30,
+            "amount": 0.25,
+            "limit": 0.08
+          },
+          {
+            "radius": 4,
+            "amount": 0.16,
+            "limit": 0.04
+          }
+        ]
+      },
+      "night": {
+        "tone": {
+          "radius": 20,
+          "lift": 0.14,
+          "gain": 0.55,
+          "gamma": 1.3,
+          "shoulder": [
+            0.55,
+            0.5
+          ],
+          "detail": 0.9,
+          "sky": 0.4
+        },
+        "chroma": 0.45,
+        "tint": {
+          "split": [
+            0.25,
+            0.6
+          ],
+          "shadows": [
+            -0.004,
+            -0.06
+          ],
+          "lights": [
+            -0.015,
+            -0.055
+          ]
+        },
+        "sky": {
+          "hue": 250,
+          "width": 35,
+          "minC": 0.06,
+          "L": [
+            0.45,
+            1
+          ],
+          "rect": [
+            0.34,
+            0,
+            0.66,
+            0.3
+          ]
+        },
+        "moon": {
+          "x": 0.535,
+          "y": 0.14,
+          "r": 0.02,
+          "halo": 0.18
+        },
+        "stars": {
+          "count": 14,
+          "maxY": 0.28,
+          "seed": 9
+        },
+        "hues": [
+          {
+            "note": "the yellow stripes, crayon and box trim keep their yellow, so the cushion stays four-coloured by night (never a red, white and blue stripe set)",
+            "hue": 82,
+            "width": 14,
+            "minC": 0.09,
+            "rect": [
+              0.64,
+              0.3,
+              1,
+              0.6
+            ],
+            "feather": 0.01,
+            "keepColour": 0.8,
+            "chroma": 1
+          }
+        ]
+      }
+    }
+  }
+}

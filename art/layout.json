@@ -1,0 +1,363 @@
+{
+  "about": "Hand-measured layout for each scene, read off the graded paintings with tools/art/inspect.mjs grids (picture fractions, 0,0 top-left). tools/art/pack.mjs turns this into public/assets/scenes/scenes.json, sampling colours from the pictures in the probe rectangles. eyeLevel is the painting's vanishing line (sea horizon, floorboard convergence or distant plain); horizon is where the open ground ends at the back. patch gives the walkable patch as a near edge, a far edge and the near edge's x-range; its sides run toward (vanishX, eyeLevel), so it is a rectangle on the ground. shadowProbe names clean rectangles of painted cast shadow and of lit ground of the same material ({shadow: [rects], lit: [rects]}, medians of each); a single rectangle instead is split into its darker and lighter pixels with Otsu threshold (used where the shading is dappled, as under the toadstool canopy). light.shadowDir is where shadows fall on the ground in the picture (x right, y down toward the viewer).",
+  "creature": {
+    "nearHeight": 0.25,
+    "note": "suggested creature height (fraction of picture height) when its feet are on the patch's near edge; scale shrinks it toward the far edge"
+  },
+  "scenes": {
+    "meadow": {
+      "alt": "A sunny hilltop meadow: a big leafy tree and a wooden fence at the sides, wildflowers in long grass, rolling green hills under a blue sky with white clouds, and an open earth clearing in front.",
+      "eyeLevel": 0.4,
+      "eyeLevelHow": "estimated from the distant ridge line",
+      "horizon": 0.635,
+      "patch": {
+        "near": 0.88,
+        "far": 0.72,
+        "nearX": [
+          0.22,
+          0.78
+        ],
+        "vanishX": 0.5
+      },
+      "shadowProbe": {
+        "shadow": [
+          [
+            0.175,
+            0.765,
+            0.185,
+            0.772
+          ],
+          [
+            0.19,
+            0.705,
+            0.2,
+            0.712
+          ]
+        ],
+        "lit": [
+          [
+            0.3,
+            0.74,
+            0.44,
+            0.82
+          ]
+        ]
+      },
+      "groundProbe": [
+        0.36,
+        0.74,
+        0.64,
+        0.86
+      ],
+      "light": {
+        "day": {
+          "shadowDir": [
+            0.35,
+            0.94
+          ],
+          "elevation": "high",
+          "from": "sun high behind and to the left (dappled tree shadow falls forward and right)"
+        },
+        "night": {
+          "shadowDir": [
+            0.35,
+            0.94
+          ],
+          "elevation": "high",
+          "from": "moon behind and to the left"
+        }
+      }
+    },
+    "toadstools": {
+      "alt": "A mossy clearing in an old wood of giant red-and-white toadstools, with ferns, roots, wild strawberries and violet flowers at the sides and shafts of light falling through the trees behind.",
+      "eyeLevel": 0.42,
+      "eyeLevelHow": "estimated (no horizon visible) from the moss texture's foreshortening",
+      "horizon": 0.615,
+      "patch": {
+        "near": 0.88,
+        "far": 0.72,
+        "nearX": [
+          0.24,
+          0.76
+        ],
+        "vanishX": 0.5
+      },
+      "shadowProbe": [
+        0.25,
+        0.63,
+        0.75,
+        0.73
+      ],
+      "groundProbe": [
+        0.36,
+        0.74,
+        0.64,
+        0.86
+      ],
+      "light": {
+        "day": {
+          "shadowDir": [
+            -0.45,
+            0.89
+          ],
+          "elevation": "high",
+          "from": "light falling through the canopy from behind and to the right"
+        },
+        "night": {
+          "shadowDir": [
+            -0.45,
+            0.89
+          ],
+          "elevation": "high",
+          "from": "moonbeams through the canopy"
+        }
+      }
+    },
+    "cove": {
+      "alt": "A small sandy cove: a leaning palm, red hibiscus and striped rocks at the left, a sandcastle with little yellow pennants, shells and a starfish at the right, and a turquoise sea with white surf under a blue sky.",
+      "eyeLevel": 0.354,
+      "eyeLevelHow": "measured: the sea horizon",
+      "horizon": 0.605,
+      "patch": {
+        "near": 0.88,
+        "far": 0.72,
+        "nearX": [
+          0.24,
+          0.74
+        ],
+        "vanishX": 0.5
+      },
+      "shadowProbe": {
+        "shadow": [
+          [
+            0.02,
+            0.77,
+            0.06,
+            0.79
+          ],
+          [
+            0.03,
+            0.85,
+            0.06,
+            0.87
+          ]
+        ],
+        "lit": [
+          [
+            0.2,
+            0.74,
+            0.38,
+            0.86
+          ]
+        ]
+      },
+      "groundProbe": [
+        0.36,
+        0.74,
+        0.64,
+        0.86
+      ],
+      "light": {
+        "day": {
+          "shadowDir": [
+            0.85,
+            0.53
+          ],
+          "elevation": "high",
+          "from": "sun high on the left (palm and shell shadows fall to the right)"
+        },
+        "night": {
+          "shadowDir": [
+            0.85,
+            0.53
+          ],
+          "elevation": "high",
+          "from": "moon high over the bay, in the first open sky right of the palm fronds; shadows keep the painted day direction (to the right)"
+        }
+      }
+    },
+    "cavern": {
+      "alt": "A crystal cavern: violet and mint crystals glowing at the sides, a still pool reflecting them in the middle distance, ivy at the cave mouth, and a smooth flagstone floor in front.",
+      "eyeLevel": 0.42,
+      "eyeLevelHow": "estimated from the flagstones' foreshortening and the pool's far shore",
+      "horizon": 0.6,
+      "patch": {
+        "near": 0.88,
+        "far": 0.72,
+        "nearX": [
+          0.24,
+          0.76
+        ],
+        "vanishX": 0.5
+      },
+      "shadowProbe": {
+        "shadow": [
+          [
+            0.4,
+            0.76,
+            0.6,
+            0.86
+          ]
+        ],
+        "lit": [
+          [
+            0.21,
+            0.67,
+            0.24,
+            0.69
+          ],
+          [
+            0.16,
+            0.815,
+            0.2,
+            0.825
+          ]
+        ]
+      },
+      "groundProbe": [
+        0.36,
+        0.74,
+        0.64,
+        0.86
+      ],
+      "light": {
+        "day": {
+          "shadowDir": [
+            0.71,
+            0.71
+          ],
+          "elevation": "low",
+          "from": "sunbeam from the cave mouth at the upper left"
+        },
+        "night": {
+          "shadowDir": [
+            0.71,
+            0.71
+          ],
+          "elevation": "low",
+          "from": "moonlight from the cave mouth, plus the crystals' glow"
+        }
+      }
+    },
+    "canyon": {
+      "alt": "A desert canyon: banded red rock cliffs at both sides, tall green cacti, sage and pink desert flowers, flat-topped mesas far away under a huge cobalt sky, and a pale sandy floor in front.",
+      "eyeLevel": 0.475,
+      "eyeLevelHow": "measured: the far plain behind the mesas",
+      "horizon": 0.64,
+      "patch": {
+        "near": 0.88,
+        "far": 0.72,
+        "nearX": [
+          0.22,
+          0.78
+        ],
+        "vanishX": 0.5
+      },
+      "shadowProbe": {
+        "shadow": [
+          [
+            0.85,
+            0.689,
+            0.87,
+            0.695
+          ],
+          [
+            0.81,
+            0.976,
+            0.85,
+            0.984
+          ]
+        ],
+        "lit": [
+          [
+            0.78,
+            0.72,
+            0.92,
+            0.76
+          ]
+        ]
+      },
+      "groundProbe": [
+        0.36,
+        0.74,
+        0.64,
+        0.86
+      ],
+      "light": {
+        "day": {
+          "shadowDir": [
+            -0.97,
+            0.25
+          ],
+          "elevation": "high",
+          "from": "sun high on the right (rock shadows fall to the left)"
+        },
+        "night": {
+          "shadowDir": [
+            -0.97,
+            0.25
+          ],
+          "elevation": "high",
+          "from": "moon up and to the right"
+        }
+      }
+    },
+    "playroom": {
+      "alt": "A child's playroom floor seen from low down: warm wooden floorboards, a round striped rug, a heap of wooden building blocks, a painted toy chest, a striped cushion and crayons, and a window throwing sunlight across the floor.",
+      "eyeLevel": 0.36,
+      "eyeLevelHow": "measured: floorboard seams converge at about x 0.49, y 0.33 to 0.37",
+      "horizon": 0.47,
+      "patch": {
+        "near": 0.88,
+        "far": 0.72,
+        "nearX": [
+          0.24,
+          0.76
+        ],
+        "vanishX": 0.49
+      },
+      "shadowProbe": {
+        "shadow": [
+          [
+            0.39,
+            0.6,
+            0.43,
+            0.62
+          ]
+        ],
+        "lit": [
+          [
+            0.47,
+            0.575,
+            0.51,
+            0.6
+          ]
+        ]
+      },
+      "groundProbe": [
+        0.36,
+        0.74,
+        0.64,
+        0.86
+      ],
+      "light": {
+        "day": {
+          "shadowDir": [
+            -0.55,
+            0.84
+          ],
+          "elevation": "low",
+          "from": "low sun through the window behind, from the right"
+        },
+        "night": {
+          "shadowDir": [
+            -0.55,
+            0.84
+          ],
+          "elevation": "low",
+          "from": "moonlight through the window"
+        }
+      }
+    }
+  }
+}

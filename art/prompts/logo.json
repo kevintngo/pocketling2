@@ -1,0 +1,63 @@
+{
+  "shared": {
+    "base": "A logo wordmark for a toy. It reads exactly \"Pocketling 2\": the word Pocketling with a capital P and the other letters lowercase, then the numeral 2. Spelling is exact: P, o, c, k, e, t, l, i, n, g. One line, perfectly legible, evenly spaced, level baseline. Original custom lettering that does not resemble the logo of any existing brand. Centered with generous empty margin all round. Nothing else in the picture: no other text, no tagline, no character, no mascot, no icon, no border, no frame, no mockup, no paper, no shadow on a surface.",
+    "flat": "Flat vector logo artwork: solid flat colors only, crisp clean edges, no gradients, no 3D, no bevel, no gloss, no texture, no glow.",
+    "palette": "Colors: deep teal (#0f5a55), warm cream (#f8ecd2), coral (#f47c65), mustard yellow (#f0b53a), soft grape purple (#b093e6), near-black ink (#241d24). No yellow or amber tint over the whole image; cream stays a clean pale cream."
+  },
+  "jobs": [
+    {
+      "name": "logo-a-keycap",
+      "size": "landscape_16_9",
+      "background": "transparent",
+      "prompt": "{base} {flat} The word Pocketling is drawn in chunky, rounded, confident letterforms in solid deep teal, like soft molded plastic seen flat: thick even strokes, round terminals, compact counters, letters almost touching. The numeral 2 sits to the right inside a rounded-square coral key cap shape, the 2 itself in cream, the key cap about the height of the capital P. {palette}"
+    },
+    {
+      "name": "logo-b-sticker",
+      "size": "landscape_16_9",
+      "background": "transparent",
+      "prompt": "{base} {flat} Sticker-style lettering: chunky rounded letters in solid deep teal, each with a thin near-black ink keyline, and the whole wordmark sitting on one continuous thick cream outline shape that follows its silhouette, with a thin near-black line round the outside of the cream. The numeral 2 is larger than the letters, in coral with the same ink keyline. {palette}"
+    },
+    {
+      "name": "logo-c-three-keys",
+      "size": "landscape_16_9",
+      "background": "transparent",
+      "prompt": "{base} {flat} Friendly geometric rounded lettering in solid deep teal with thick monoline strokes and perfectly round bowls. The dot of the letter i is a small coral circle. The numeral 2 is drawn in mustard yellow, slightly larger than the letters, with a coral dot and a grape purple dot beside it like three small buttons. Calm, balanced, modern. {palette}"
+    },
+    {
+      "name": "logo-d-molded",
+      "size": "landscape_16_9",
+      "background": "transparent",
+      "prompt": "{base} The lettering is made of glossy injection-molded teal plastic, like the shell of a well-made pocket toy: thick pillowy rounded letters with soft fillets, one long clean studio highlight across the tops, a slightly darker teal on the lower sides, photographed straight on with soft even studio light. The numeral 2 is a separate piece in matte coral silicone rubber, like a soft rubber key. Product-photo realism, crisp edges, no surface under it. No yellow or amber tint; the teal is a rich blue-green."
+    },
+    {
+      "name": "logo-e-inline",
+      "size": "landscape_16_9",
+      "background": "transparent",
+      "prompt": "{base} {flat} Bold rounded lettering in solid deep teal with a single thin cream inline stripe running along the upper left of each stroke, like the highlight on glossy plastic drawn as one flat shape. The letters are heavy, soft-cornered and tightly set. The numeral 2 is in solid coral with the same cream inline stripe, a little taller than the lowercase letters. {palette}"
+    },
+    {
+      "name": "logo-f-stacked",
+      "size": "square_hd",
+      "background": "transparent",
+      "prompt": "A logo for a toy. It reads exactly \"Pocketling 2\": the word Pocketling with a capital P and the other letters lowercase, with a large numeral 2 tucked to its lower right. Spelling is exact: P, o, c, k, e, t, l, i, n, g. Perfectly legible. Original custom lettering that does not resemble the logo of any existing brand. Centered with generous empty margin all round. Nothing else in the picture: no other text, no tagline, no character, no mascot, no border, no mockup. {flat} Chunky rounded letters in solid deep teal on one continuous thick cream outline shape with a thin near-black keyline round it; the numeral 2 in solid coral overlapping the end of the word, with the same cream outline. {palette}"
+    },
+    {
+      "name": "logo-g-inline-keycap",
+      "size": "landscape_16_9",
+      "background": "transparent",
+      "images": [
+        "../src/logo/logo-e-inline.png"
+      ],
+      "prompt": "Keep this logo's lettering of the word Pocketling exactly as it is: the same chunky rounded deep teal letters, the same thin cream highlight stripes, the same spacing and size. Change only the numeral: replace the coral 2 with a rounded-square coral key cap, like a soft rubber button, about the height of the capital P, sitting just to the right of the word on the same baseline with a small gap, and inside it a bold rounded numeral 2 in cream. The key cap has one thin cream highlight stripe along its upper left edge in the same manner as the letters. {flat} Transparent background, nothing else in the picture. {palette}"
+    },
+    {
+      "name": "logo-h-inline-keycap-big",
+      "size": {
+        "width": 1536,
+        "height": 864
+      },
+      "background": "transparent",
+      "prompt": "{base} {flat} Bold rounded lettering in solid deep teal with a single thin cream inline stripe running along the upper left of each stroke, like the highlight on glossy plastic drawn as one flat shape. The letters are heavy, soft-cornered and tightly set. To the right of the word, on the same baseline with a small gap, the numeral 2 sits inside a rounded-square coral key cap, like a soft rubber button, about the height of the capital P; the 2 itself is bold, rounded and cream, and the key cap has one thin cream highlight stripe along its upper left edge. {palette}"
+    }
+  ]
+}

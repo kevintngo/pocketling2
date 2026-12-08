@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3cdb8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Pocketling 2" />
+    <title>Pocketling 2</title>
+    <meta name="description" content="A pocket toy with a monster to raise and make your own." />
+    <link rel="canonical" href="https://kevintngo.github.io/pocketling2/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocketling 2" />
+    <meta property="og:title" content="Pocketling 2" />
+    <meta property="og:description" content="A pocket toy with a monster to raise and make your own." />
+    <meta property="og:url" content="https://kevintngo.github.io/pocketling2/" />
+    <meta property="og:image" content="https://kevintngo.github.io/pocketling2/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Pocketling 2 logo beside a teal pocket toy seen at an angle, with a small red monster on a meadow on its screen and a heart, a mushroom and a strawberry hanging from its chain." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pocketling 2" />
+    <meta name="twitter:description" content="A pocket toy with a monster to raise and make your own." />
+    <meta name="twitter:image" content="https://kevintngo.github.io/pocketling2/og.jpg" />
+    <meta name="twitter:image:alt" content="The Pocketling 2 logo beside a teal pocket toy seen at an angle, with a small red monster on a meadow on its screen and a heart, a mushroom and a strawberry hanging from its chain." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <style>
+      :root {
+        --sat: env(safe-area-inset-top, 0px);
+        --sar: env(safe-area-inset-right, 0px);
+        --sab: env(safe-area-inset-bottom, 0px);
+        --sal: env(safe-area-inset-left, 0px);
+      }
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #f3cdb8; overscroll-behavior: none; }
+      body { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+      #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 0.7s ease-out; }
+      #stage.ready { opacity: 1; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity 0.5s ease-out; }
+      #boot img { display: block; width: 64px; height: 64px; animation: boot-in 1.4s ease-out 0.35s both; }
+      #boot.gone { opacity: 0; }
+      @keyframes boot-in { from { opacity: 0; } to { opacity: 0.9; } }
+      #fail { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 88px 16px 24px; font-family: var(--font, 'Fredoka Variable', system-ui, sans-serif); color: #24232e; user-select: text; -webkit-user-select: text; }
+      #fail[hidden] { display: none; }
+      #fail .card { box-sizing: border-box; width: min(400px, 100%); padding: 18px 20px 20px; background: #fbf5e6; border: 2px solid #24232e; box-shadow: 4px 4px 0 #24232e; }
+      #fail .head { margin: 0 0 6px; font-size: 21px; font-weight: 700; line-height: 1.2; }
+      #fail .body { margin: 0; font-size: 15.5px; font-weight: 500; line-height: 1.4; color: #3a3845; }
+      #fail button { margin-top: 16px; min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 650; color: #24232e; background: #f2c04a; border: 2px solid #24232e; border-radius: 0; box-shadow: 3px 3px 0 #24232e; cursor: pointer; }
+      #fail button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #24232e; }
+      #fail button:focus-visible { outline: 3px solid #155f5b; outline-offset: 3px; }
+      #fail button[hidden] { display: none; }
+      #fail .card:lang(ja) { word-break: auto-phrase; }
+      #fail .card:lang(ko) { word-break: keep-all; }
+      @media (prefers-reduced-motion: reduce) {
+        #boot { transition: none; }
+        #boot img { animation-duration: 0s; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div id="boot" aria-hidden="true"><img src="favicon.svg" alt="" width="64" height="64" /></div>
+    <div id="fail" hidden>
+      <div class="card" role="alert">
+        <p class="head"></p>
+        <p class="body"></p>
+        <button type="button" hidden></button>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const T = {
+          en: ['The toy couldn’t start', 'This browser can’t draw it. It needs WebGL 2, which current Chrome, Safari, Firefox and Edge all have.', 'Part of it didn’t load. Check your connection and reload the page.', 'Reload'],
+          es: ['El juguete no pudo arrancar', 'Este navegador no puede dibujarlo. Necesita WebGL 2, que tienen las versiones actuales de Chrome, Safari, Firefox y Edge.', 'Una parte no se cargó. Revisa tu conexión y vuelve a cargar la página.', 'Volver a cargar'],
+          fr: ['Le jouet n’a pas pu démarrer', 'Ce navigateur ne peut pas l’afficher. Il faut WebGL 2, présent dans les versions récentes de Chrome, Safari, Firefox et Edge.', 'Une partie n’a pas pu se charger. Vérifiez votre connexion et rechargez la page.', 'Recharger'],
+          de: ['Das Spielzeug konnte nicht starten', 'Dieser Browser kann es nicht darstellen. Es braucht WebGL 2, das aktuelle Versionen von Chrome, Safari, Firefox und Edge haben.', 'Ein Teil wurde nicht geladen. Prüfe deine Verbindung und lade die Seite neu.', 'Neu laden'],
+          pt: ['O brinquedo não conseguiu iniciar', 'Este navegador não consegue desenhá-lo. Ele precisa de WebGL 2, presente nas versões atuais do Chrome, Safari, Firefox e Edge.', 'Uma parte não carregou. Verifique sua conexão e recarregue a página.', 'Recarregar'],
+          ja: ['おもちゃを起動できませんでした', 'このブラウザでは表示できません。WebGL 2 が必要です。最新の Chrome、Safari、Firefox、Edge で開いてください。', '一部を読み込めませんでした。接続を確認して、ページを再読み込みしてください。', '再読み込み'],
+          ko: ['장난감을 시작하지 못했어요', '이 브라우저에서는 그릴 수 없어요. WebGL 2가 필요해요. 최신 Chrome, Safari, Firefox, Edge에서 열어 주세요.', '일부를 불러오지 못했어요. 연결을 확인하고 페이지를 새로고침해 주세요.', '새로고침'],
+          zh: ['玩具无法启动', '这个浏览器无法显示它。它需要 WebGL 2，最新版的 Chrome、Safari、Firefox 和 Edge 都支持。', '有一部分没有加载成功。请检查网络连接，然后重新加载页面。', '重新加载'],
+        };
+        const TAGS = { en: 'en', es: 'es', fr: 'fr', de: 'de', pt: 'pt-BR', ja: 'ja', ko: 'ko', zh: 'zh-Hans' };
+        const root = document.documentElement;
+        const stage = document.getElementById('stage');
+        const boot = document.getElementById('boot');
+        const fail = document.getElementById('fail');
+        const card = fail.querySelector('.card');
+        const button = fail.querySelector('button');
+        const base = (tag) => String(tag || '').toLowerCase().split(/[-_]/)[0];
+        const pick = () => {
+          try {
+            const s = JSON.parse(localStorage.getItem('pocketling2.settings.v1') || 'null');
+            if (s && T[s.lang]) return s.lang;
+          } catch (e) {}
+          for (const tag of navigator.languages || [navigator.language]) if (T[base(tag)]) return base(tag);
+          return 'en';
+        };
+        let lang = pick(), why = null, ready = false;
+        const paint = () => {
+          const t = T[lang];
+          card.lang = TAGS[lang];
+          card.querySelector('.head').textContent = t[0];
+          card.querySelector('.body').textContent = why === 'gl' ? t[1] : t[2];
+          button.textContent = t[3];
+          button.hidden = why === 'gl';
+        };
+        const show = (reason) => {
+          if (ready || why) return;
+          why = reason;
+          boot.remove();
+          root.dataset.state = 'failed';
+          fail.hidden = false;
+          paint();
+        };
+        button.addEventListener('click', () => location.reload());
+        new MutationObserver(() => {
+          if (T[base(root.lang)]) lang = base(root.lang);
+          if (why) paint();
+        }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+        new MutationObserver((_, o) => {
+          if (!stage.classList.contains('ready')) return;
+          ready = true;
+          o.disconnect();
+          if (why) {
+            why = null;
+            fail.hidden = true;
+            delete root.dataset.state;
+          }
+          boot.classList.add('gone');
+          setTimeout(() => boot.remove(), 700);
+        }).observe(stage, { attributes: true, attributeFilter: ['class'] });
+        addEventListener('error', (e) => {
+          const t = e.target;
+          if (t === window || (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && /stylesheet|modulepreload/.test(t.rel))))) show('load');
+        }, true);
+        addEventListener('unhandledrejection', () => show('load'));
+        let gl = null;
+        try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+        if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
+        else show('gl');
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

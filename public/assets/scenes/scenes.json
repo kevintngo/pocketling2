@@ -1,0 +1,547 @@
+{
+  "about": "Painted scene backgrounds. All positions are fractions of the picture (0,0 top-left, 1,1 bottom-right), independent of pixel size. Colours are sRGB hex; key, ambient, ambientTint and shadow.multiply are multipliers (linear light, encoded as sRGB). See art/README.md.",
+  "size": [
+    640,
+    400
+  ],
+  "thumbSize": [
+    320,
+    200
+  ],
+  "scenes": [
+    {
+      "id": "meadow",
+      "files": {
+        "day": "meadow.webp",
+        "night": "meadow-night.webp",
+        "thumb": "meadow-thumb.webp"
+      },
+      "alt": "A sunny hilltop meadow: a big leafy tree and a wooden fence at the sides, wildflowers in long grass, rolling green hills under a blue sky with white clouds, and an open earth clearing in front.",
+      "horizon": 0.635,
+      "eyeLevel": 0.4,
+      "ground": [
+        [
+          0.22,
+          0.88
+        ],
+        [
+          0.78,
+          0.88
+        ],
+        [
+          0.687,
+          0.72
+        ],
+        [
+          0.313,
+          0.72
+        ]
+      ],
+      "scale": 0.667,
+      "creatureHeight": {
+        "near": 0.25,
+        "far": 0.167
+      },
+      "groundSquash": 0.258,
+      "light": {
+        "day": {
+          "dir": [
+            0.349,
+            0.937
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "sun high behind and to the left (dappled tree shadow falls forward and right)"
+        },
+        "night": {
+          "dir": [
+            0.349,
+            0.937
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "moon behind and to the left"
+        }
+      },
+      "shadow": {
+        "day": {
+          "multiply": "#4361ff",
+          "strength": 0.908,
+          "colour": "#322523",
+          "blendColour": "#191e24",
+          "blendOpacity": 0.96
+        },
+        "night": {
+          "multiply": "#5272bf",
+          "strength": 0.829,
+          "colour": "#181e3b",
+          "blendColour": "#021538",
+          "blendOpacity": 0.92
+        }
+      },
+      "key": {
+        "day": "#ffffff",
+        "night": "#7da0d9"
+      },
+      "ambient": {
+        "day": "#40586f",
+        "night": "#25449a"
+      },
+      "ambientTint": {
+        "day": "#99cdff",
+        "night": "#3863d9"
+      },
+      "groundColour": {
+        "day": "#cc730c",
+        "night": "#604f53"
+      }
+    },
+    {
+      "id": "toadstools",
+      "files": {
+        "day": "toadstools.webp",
+        "night": "toadstools-night.webp",
+        "thumb": "toadstools-thumb.webp"
+      },
+      "alt": "A mossy clearing in an old wood of giant red-and-white toadstools, with ferns, roots, wild strawberries and violet flowers at the sides and shafts of light falling through the trees behind.",
+      "horizon": 0.615,
+      "eyeLevel": 0.42,
+      "ground": [
+        [
+          0.24,
+          0.88
+        ],
+        [
+          0.76,
+          0.88
+        ],
+        [
+          0.67,
+          0.72
+        ],
+        [
+          0.33,
+          0.72
+        ]
+      ],
+      "scale": 0.652,
+      "creatureHeight": {
+        "near": 0.25,
+        "far": 0.163
+      },
+      "groundSquash": 0.246,
+      "light": {
+        "day": {
+          "dir": [
+            -0.451,
+            0.892
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "light falling through the canopy from behind and to the right"
+        },
+        "night": {
+          "dir": [
+            -0.451,
+            0.892
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "moonbeams through the canopy"
+        }
+      },
+      "shadow": {
+        "day": {
+          "multiply": "#30b8a3",
+          "strength": 0.534,
+          "colour": "#00822f",
+          "blendColour": "#00822f",
+          "blendOpacity": 1
+        },
+        "night": {
+          "multiply": "#bbbac7",
+          "strength": 0.504,
+          "colour": "#004346",
+          "blendColour": "#002331",
+          "blendOpacity": 0.6
+        }
+      },
+      "key": {
+        "day": "#ffffff",
+        "night": "#6c8cc4"
+      },
+      "ambient": {
+        "day": "#7bc1ca",
+        "night": "#3264e7"
+      },
+      "ambientTint": {
+        "day": "#9ef4ff",
+        "night": "#2954c4"
+      },
+      "groundColour": {
+        "day": "#37b84e",
+        "night": "#00615e"
+      }
+    },
+    {
+      "id": "cove",
+      "files": {
+        "day": "cove.webp",
+        "night": "cove-night.webp",
+        "thumb": "cove-thumb.webp"
+      },
+      "alt": "A small sandy cove: a leaning palm, red hibiscus and striped rocks at the left, a sandcastle with little yellow pennants, shells and a starfish at the right, and a turquoise sea with white surf under a blue sky.",
+      "horizon": 0.605,
+      "eyeLevel": 0.354,
+      "ground": [
+        [
+          0.24,
+          0.88
+        ],
+        [
+          0.74,
+          0.88
+        ],
+        [
+          0.667,
+          0.72
+        ],
+        [
+          0.319,
+          0.72
+        ]
+      ],
+      "scale": 0.696,
+      "creatureHeight": {
+        "near": 0.25,
+        "far": 0.174
+      },
+      "groundSquash": 0.285,
+      "light": {
+        "day": {
+          "dir": [
+            0.849,
+            0.529
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "sun high on the left (palm and shell shadows fall to the right)"
+        },
+        "night": {
+          "dir": [
+            0.849,
+            0.529
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "moon high over the bay, in the first open sky right of the palm fronds; shadows keep the painted day direction (to the right)"
+        }
+      },
+      "shadow": {
+        "day": {
+          "multiply": "#5335ad",
+          "strength": 0.939,
+          "colour": "#532958",
+          "blendColour": "#4a1957",
+          "blendOpacity": 0.98
+        },
+        "night": {
+          "multiply": "#6443b2",
+          "strength": 0.899,
+          "colour": "#211547",
+          "blendColour": "#1b0745",
+          "blendOpacity": 0.96
+        }
+      },
+      "key": {
+        "day": "#ffffff",
+        "night": "#5f7a9f"
+      },
+      "ambient": {
+        "day": "#31495c",
+        "night": "#122557"
+      },
+      "ambientTint": {
+        "day": "#92ceff",
+        "night": "#294a9f"
+      },
+      "groundColour": {
+        "day": "#ffce84",
+        "night": "#61656a"
+      }
+    },
+    {
+      "id": "cavern",
+      "files": {
+        "day": "cavern.webp",
+        "night": "cavern-night.webp",
+        "thumb": "cavern-thumb.webp"
+      },
+      "alt": "A crystal cavern: violet and mint crystals glowing at the sides, a still pool reflecting them in the middle distance, ivy at the cave mouth, and a smooth flagstone floor in front.",
+      "horizon": 0.6,
+      "eyeLevel": 0.42,
+      "ground": [
+        [
+          0.24,
+          0.88
+        ],
+        [
+          0.76,
+          0.88
+        ],
+        [
+          0.67,
+          0.72
+        ],
+        [
+          0.33,
+          0.72
+        ]
+      ],
+      "scale": 0.652,
+      "creatureHeight": {
+        "near": 0.25,
+        "far": 0.163
+      },
+      "groundSquash": 0.246,
+      "light": {
+        "day": {
+          "dir": [
+            0.707,
+            0.707
+          ],
+          "elevation": "low",
+          "elevationDeg": 30,
+          "shadowLength": 1.732,
+          "from": "sunbeam from the cave mouth at the upper left"
+        },
+        "night": {
+          "dir": [
+            0.707,
+            0.707
+          ],
+          "elevation": "low",
+          "elevationDeg": 30,
+          "shadowLength": 1.732,
+          "from": "moonlight from the cave mouth, plus the crystals' glow"
+        }
+      },
+      "shadow": {
+        "day": {
+          "multiply": "#c7b3ff",
+          "strength": 0.466,
+          "colour": "#c17eae",
+          "blendColour": "#8d38c0",
+          "blendOpacity": 0.6
+        },
+        "night": {
+          "multiply": "#cebcff",
+          "strength": 0.421,
+          "colour": "#615183",
+          "blendColour": "#4b2e86",
+          "blendOpacity": 0.6
+        }
+      },
+      "key": {
+        "day": "#ffffff",
+        "night": "#8298be"
+      },
+      "ambient": {
+        "day": "#c9b5ff",
+        "night": "#5570f1"
+      },
+      "ambientTint": {
+        "day": "#c0adff",
+        "night": "#4257be"
+      },
+      "groundColour": {
+        "day": "#c07dad",
+        "night": "#75598d"
+      }
+    },
+    {
+      "id": "canyon",
+      "files": {
+        "day": "canyon.webp",
+        "night": "canyon-night.webp",
+        "thumb": "canyon-thumb.webp"
+      },
+      "alt": "A desert canyon: banded red rock cliffs at both sides, tall green cacti, sage and pink desert flowers, flat-topped mesas far away under a huge cobalt sky, and a pale sandy floor in front.",
+      "horizon": 0.64,
+      "eyeLevel": 0.475,
+      "ground": [
+        [
+          0.22,
+          0.88
+        ],
+        [
+          0.78,
+          0.88
+        ],
+        [
+          0.669,
+          0.72
+        ],
+        [
+          0.331,
+          0.72
+        ]
+      ],
+      "scale": 0.605,
+      "creatureHeight": {
+        "near": 0.25,
+        "far": 0.151
+      },
+      "groundSquash": 0.212,
+      "light": {
+        "day": {
+          "dir": [
+            -0.968,
+            0.25
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "sun high on the right (rock shadows fall to the left)"
+        },
+        "night": {
+          "dir": [
+            -0.968,
+            0.25
+          ],
+          "elevation": "high",
+          "elevationDeg": 60,
+          "shadowLength": 0.577,
+          "from": "moon up and to the right"
+        }
+      },
+      "shadow": {
+        "day": {
+          "multiply": "#3039d9",
+          "strength": 0.931,
+          "colour": "#2c2c96",
+          "blendColour": "#171e96",
+          "blendOpacity": 0.98
+        },
+        "night": {
+          "multiply": "#3e39d0",
+          "strength": 0.895,
+          "colour": "#101061",
+          "blendColour": "#030060",
+          "blendOpacity": 0.96
+        }
+      },
+      "key": {
+        "day": "#ffffff",
+        "night": "#607aa0"
+      },
+      "ambient": {
+        "day": "#464869",
+        "night": "#132759"
+      },
+      "ambientTint": {
+        "day": "#afb3ff",
+        "night": "#2a4aa0"
+      },
+      "groundColour": {
+        "day": "#eccfac",
+        "night": "#5a6577"
+      }
+    },
+    {
+      "id": "playroom",
+      "files": {
+        "day": "playroom.webp",
+        "night": "playroom-night.webp",
+        "thumb": "playroom-thumb.webp"
+      },
+      "alt": "A child's playroom floor seen from low down: warm wooden floorboards, a round striped rug, a heap of wooden building blocks, a painted toy chest, a striped cushion and crayons, and a window throwing sunlight across the floor.",
+      "horizon": 0.47,
+      "eyeLevel": 0.36,
+      "ground": [
+        [
+          0.24,
+          0.88
+        ],
+        [
+          0.76,
+          0.88
+        ],
+        [
+          0.677,
+          0.72
+        ],
+        [
+          0.317,
+          0.72
+        ]
+      ],
+      "scale": 0.692,
+      "creatureHeight": {
+        "near": 0.25,
+        "far": 0.173
+      },
+      "groundSquash": 0.281,
+      "light": {
+        "day": {
+          "dir": [
+            -0.548,
+            0.837
+          ],
+          "elevation": "low",
+          "elevationDeg": 30,
+          "shadowLength": 1.732,
+          "from": "low sun through the window behind, from the right"
+        },
+        "night": {
+          "dir": [
+            -0.548,
+            0.837
+          ],
+          "elevation": "low",
+          "elevationDeg": 30,
+          "shadowLength": 1.732,
+          "from": "moonlight through the window"
+        }
+      },
+      "shadow": {
+        "day": {
+          "multiply": "#aa754b",
+          "strength": 0.77,
+          "colour": "#a96932",
+          "blendColour": "#a15910",
+          "blendOpacity": 0.94
+        },
+        "night": {
+          "multiply": "#b8919a",
+          "strength": 0.681,
+          "colour": "#4f4753",
+          "blendColour": "#3c0423",
+          "blendOpacity": 0.72
+        }
+      },
+      "key": {
+        "day": "#ffffff",
+        "night": "#738eb1"
+      },
+      "ambient": {
+        "day": "#7086a4",
+        "night": "#3051a6"
+      },
+      "ambientTint": {
+        "day": "#b0d1ff",
+        "night": "#3357b1"
+      },
+      "groundColour": {
+        "day": "#e19028",
+        "night": "#6b6060"
+      }
+    }
+  ]
+}
