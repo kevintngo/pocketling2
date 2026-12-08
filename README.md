@@ -128,6 +128,7 @@ Every push to `main` is built and published to GitHub Pages.
 - **The toy and the charms** are described as signed-distance shapes in centimeters, in `tools/device/`. `npm run build:device` and `npm run build:charms` mesh them offline into glTF files. three.js draws them in the browser.
 - **The monster** is drawn live by a ray-marching shader into the screen's 320 by 200 cells.
 - **The scenes** are pictures packed by `tools/art` into a day and a night version for the screen.
+- **The loading screen** lives in `index.html`, so it shows before any script arrives, and its progress bar counts real bytes against file sizes the build writes into the page.
 
 Made with [three.js](https://threejs.org/) (MIT), [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT) and the [Fredoka](https://fonts.google.com/specimen/Fredoka) font (SIL Open Font License).
 

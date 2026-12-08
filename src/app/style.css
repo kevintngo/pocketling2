@@ -35,6 +35,8 @@
 .ui:lang(ja) { font-synthesis: weight; word-break: auto-phrase; }
 .ui:lang(ko) { word-break: keep-all; }
 
+:root .ui { visibility: visible; }
+
 .ui > * { pointer-events: auto; }
 
 :root[data-state='failed'] .badge { display: none; }

@@ -36,15 +36,42 @@
         --sab: env(safe-area-inset-bottom, 0px);
         --sal: env(safe-area-inset-left, 0px);
       }
+      @font-face { font-family: 'Fredoka Round'; src: local('Arial Rounded MT Bold'), local('ArialRoundedMTBold'); font-weight: 300 700; size-adjust: 92.7%; ascent-override: 104.7%; descent-override: 25.9%; line-gap-override: 0%; }
+      @font-face { font-family: 'Fredoka Arial'; src: local('Arial'), local('ArialMT'); font-weight: 300 550; size-adjust: 100.1%; ascent-override: 96.9%; descent-override: 24%; line-gap-override: 0%; }
+      @font-face { font-family: 'Fredoka Arial'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 551 700; size-adjust: 93.9%; ascent-override: 103.3%; descent-override: 25.6%; line-gap-override: 0%; }
       html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #f3cdb8; overscroll-behavior: none; }
       body { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
-      #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 0.7s ease-out; }
+      #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; outline: none; opacity: 0; transition: opacity 0.28s ease-out; }
       #stage.ready { opacity: 1; }
-      #boot { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity 0.5s ease-out; }
-      #boot img { display: block; width: 64px; height: 64px; animation: boot-in 1.4s ease-out 0.35s both; }
-      #boot.gone { opacity: 0; }
-      @keyframes boot-in { from { opacity: 0; } to { opacity: 0.9; } }
-      #fail { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 88px 16px 24px; font-family: var(--font, 'Fredoka Variable', system-ui, sans-serif); color: #24232e; user-select: text; -webkit-user-select: text; }
+      :root.loading #stage { opacity: 0; }
+      .ui { visibility: hidden; }
+      #load { position: fixed; inset: 0; z-index: 2; pointer-events: none; visibility: hidden; color: #24232e; font-family: 'Fredoka Variable', 'Fredoka Round', 'Fredoka Arial', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; -webkit-font-smoothing: antialiased; transition: opacity 0.3s ease-out 0.06s; }
+      #load.on { visibility: visible; }
+      #load.gone { opacity: 0; }
+      #load .logo, #load .toy, #load .meter { position: absolute; display: block; margin: 0; }
+      #load .logo { left: var(--logo-x); top: var(--logo-y); width: var(--logo-w); height: auto; aspect-ratio: 1406 / 320; }
+      #load .logo.off { display: none; }
+      #load .toy { left: var(--toy-x); top: var(--toy-y); width: var(--toy-w); height: var(--toy-h); overflow: visible; }
+      #load .toy-base { fill: #b2d6ca; }
+      #load .toy-fill { fill: #1a9988; transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--p, 0)); transition: transform 0.35s ease-out; }
+      #load .meter { left: var(--meter-x); top: var(--meter-y); width: var(--meter-w); opacity: 0; transition: opacity 0.2s ease-out; }
+      #load.meter-on .meter { opacity: 1; }
+      #load.glide .logo, #load.glide .toy, #load.glide .meter { transition: left 0.22s ease-out, top 0.22s ease-out, width 0.22s ease-out, height 0.22s ease-out, opacity 0.2s ease-out; }
+      #load .bar { box-sizing: border-box; height: 14px; background: #fbf5e6; border: 2px solid #24232e; box-shadow: 3px 3px 0 #24232e; overflow: hidden; }
+      #load .fill { display: block; height: 100%; background: #1d7f7a; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.3s ease-out; }
+      #load[data-phase='build'] .fill { animation: load-calm 1.8s ease-in-out infinite alternate; }
+      @keyframes load-calm { from { opacity: 1; } to { opacity: 0.5; } }
+      #load .line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 11px 0 0; font-size: 16px; font-weight: 600; line-height: 22px; }
+      #load .pct { flex: none; font-variant-numeric: tabular-nums; }
+      #load .note { margin: 8px 0 0; font-size: 14.5px; font-weight: 500; line-height: 20px; color: #4b4857; }
+      #load .note[hidden], #load .stalled[hidden] { display: none; }
+      #load .stalled button { pointer-events: auto; margin-top: 10px; min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 650; color: #24232e; background: #f2c04a; border: 2px solid #24232e; border-radius: 0; box-shadow: 3px 3px 0 #24232e; cursor: pointer; }
+      #load .stalled button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #24232e; }
+      #load .stalled button:focus-visible { outline: 3px solid #155f5b; outline-offset: 3px; }
+      #load .say { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+      #load:lang(ja) .line, #load:lang(ja) .note { word-break: auto-phrase; }
+      #load:lang(ko) .line, #load:lang(ko) .note { word-break: keep-all; }
+      #fail { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 88px 16px 24px; font-family: var(--font, 'Fredoka Variable', 'Fredoka Round', 'Fredoka Arial', system-ui, sans-serif); color: #24232e; user-select: text; -webkit-user-select: text; }
       #fail[hidden] { display: none; }
       #fail .card { box-sizing: border-box; width: min(400px, 100%); padding: 18px 20px 20px; background: #fbf5e6; border: 2px solid #24232e; box-shadow: 4px 4px 0 #24232e; }
       #fail .head { margin: 0 0 6px; font-size: 21px; font-weight: 700; line-height: 1.2; }
@@ -56,14 +83,24 @@
       #fail .card:lang(ja) { word-break: auto-phrase; }
       #fail .card:lang(ko) { word-break: keep-all; }
       @media (prefers-reduced-motion: reduce) {
-        #boot { transition: none; }
-        #boot img { animation-duration: 0s; }
+        #load .fill, #load .toy-fill, #load.glide .logo, #load.glide .toy, #load.glide .meter { transition: none; }
+        #load[data-phase='build'] .fill { animation: none; }
       }
     </style>
   </head>
   <body>
     <canvas id="stage"></canvas>
-    <div id="boot" aria-hidden="true"><img src="favicon.svg" alt="" width="64" height="64" /></div>
+    <div id="load">
+      <svg id="load-logo" class="logo" viewBox="0 0 1406 320" role="img" aria-label="Pocketling 2"><path fill="#03534f" fill-rule="evenodd" d="M838 30l-6 2-5 3-7 8-2 4-2 8 0 6 1 5 2 5 3 4 4 4 5 3 11 4 8-1 6-1 6-3 4-3 6-8 3-10-1-7-1-5-5-9-8-6-9-3zM86 31l-10 1-11 3-10 5-6 4-8 8-4 6-5 11-2 8-1 12 0 64 0 53 1 11 3 9 6 8 10 6 9 2 10 0 10-3 8-5 6-7 3-8 2-10 1-34 27-1 16-3 8-3 8-4 12-10 7-10 6-13 7-17 2-11 0-17-3-17-4-7-5-7-7-8-4-3-13-7-18-5-14-1zM447 31l-7 2-6 3-4 3-5 7-3 11 1 148 1 10 2 10 5 10 4 3 6 3 5 1 7 1 10-4 6-5 5-9 3-10 1-22 19 33 7 9 4 3 7 3 7 1 5-2 8-4 6-8 3-10 0-13-3-9-8-13-21-25 19-18 10-12 5-11 1-8-2-8-5-7-7-4-9-2-9 2-7 4-6 5-22 27 0-65-2-12-4-8-8-7-10-3zM780 31l-9 3-7 5-4 7-3 11 0 152 3 14 3 8 3 4 4 4 4 2 4 1 8 1 8-2 8-5 5-8 4-13 1-156-3-12-3-6-3-4-5-3-5-2-5-1zM693 47l-6 2-5 3-3 3-4 6-3 10-1 18-8 4-5 5-3 8 0 9 7 17 3 2 6 3 1 58 3 18 4 10 8 10 10 6 11 4 8 0 10-1 10-3 7-5 6-7 4-10 1-8 0-6-2-7-3-6-5-4-6-1-7 0-2-1-1-2-1-6 0-25 0-14 14-3 5-3 4-4 3-9 0-11-3-8-5-5-7-3-11-2-1-18-1-6-3-7-3-4-5-4-8-3zM103 85l12 0 7 1 6 3 3 4 2 6 0 10-2 5-6 6-8 2-19 1-1-1 0-24 0-8 2-4zM241 87l-12 2-13 5-7 4-10 9-7 10-11 24-5 10-2 16 1 15 3 15 5 12 8 12 9 9 11 7 11 4 17 2 17-2 11-4 11-7 6-5 5-6 7-12 6-15 3-19 1-19-1-16-3-13-4-9-8-12-9-7-13-6-11-3zM1113 87l-7 2-4 2-4 4-3 5-1 0-11-8-13-4-14 0-12 3-9 4-10 7-8 10-6 12-5 19-1 15 1 12 2 10 4 11 6 10 6 7 5 4 10 5 11 3 8 1 9-1 8-2 8-4 7-5 1 0-2 11-4 8-4 4-9 4-7 1-8-1-7-3-10-6-10-3-7 1-6 2-7 6-3 5-3 10 1 9 2 7 4 7 6 6 7 5 9 4 17 4 14 1 14-1 10-2 9-3 16-9 11-10 8-11 6-13 4-15 2-19-1-65-1-29-3-11-3-6-3-4-3-2-6-3zM362 88l-15 4-10 5-10 8-8 11-5 10-4 14-1 11-1 30 1 9 4 14 7 14 6 8 5 4 9 6 10 4 8 2 16 1 12-2 9-3 9-5 7-7 4-6 4-12 1-8-1-9-2-6-3-6-4-3-6-3-5 1-4 1-14 11-8 1-6-1-6-6-2-7-1-13 2-7 3-6 3-3 4-2 5-1 7 2 9 7 4 2 7 1 5-2 7-5 3-6 2-9 0-10-1-6-4-9-5-6-7-5-8-4-13-3zM596 88l-14 4-11 6-10 8-9 13-7 16-3 14-1 17 1 17 3 14 6 14 9 13 8 7 12 7 14 4 13 1 13-1 12-3 7-3 8-5 7-7 5-8 3-9 0-8-2-7-2-4-4-4-4-2-6-1-8 2-16 8-7 1-9-1-5-2-3-3-2-4-2-5 38-1 7-1 9-3 7-6 4-6 3-12 0-10-7-23-8-12-7-6-7-4-12-4-11-2zM952 88l-14 5-11 8-5-6-6-4-8-2-10 1-7 3-4 3-6 6-2 6-2 7-1 10 0 79 1 11 2 10 3 6 4 6 7 4 8 2 11-2 7-4 6-8 3-8 1-9 1-62 3-6 2-1 3-1 4 1 2 1 2 4 1 3 0 64 3 11 4 8 5 5 5 3 9 2 9-1 5-2 6-4 4-5 3-7 3-16-1-67-1-14-2-11-6-13-5-6-5-4-6-3-10-3zM839 90l-7 3-6 5-4 6-3 9-1 12 0 87 2 12 2 5 4 6 8 6 10 2 7-1 5-2 4-2 5-7 4-10 2-13 0-87-1-10-2-6-3-6-3-4-5-3-6-2zM601 131l5-1 5 0 4 2 3 2 3 6 1 6-1 4-3 0-26 1 0-5 2-7 3-5zM1073 135l7 1 6 3 3 5 3 8-1 9-3 8-5 5-7 2-6 0-6-3-4-5-2-8 0-10 3-8 6-5zM237 142l8-1 7 3 6 7 2 8 0 9-3 10-5 6-7 3-6 0-7-3-4-5-2-6-1-10 2-10 4-7z"/><path fill="#f27255" fill-rule="evenodd" d="M1216 28l-8 1-8 2-16 8-7 6-8 9-4 8-4 11-2 19 0 117 1 8 2 8 6 14 9 11 10 8 11 5 12 3 12 1 99 0 15-3 12-6 11-8 9-12 5-11 3-14 0-130-2-13-2-7-3-6-9-12-8-7-12-6-10-3-14-1z"/><path fill="#fdf0d5" fill-rule="evenodd" d="M840 37l-8 4-5 5-3 8 0 4 1 1 3 1 2-1 3-8 4-4 4-2 8-2 1-1 1-3-2-3zM1220 37l-11 2-14 6-11 8-7 9-5 10-3 13 0 23 2 4 2 0 2 0 3-3 0-20 2-9 4-10 6-9 7-6 10-5 12-3 13-1 3-2 1-4-3-3zM451 40l-8 3-5 4-4 6-3 9-1 64 1 2 3 2 3-1 2-3 0-56 1-7 2-5 3-5 5-3 5-2 2-2 0-3-1-2-2-1zM784 40l-5 2-6 4-5 6-2 7-2 9 0 50 1 2 3 2 3-1 2-3 0-48 2-10 2-4 3-4 4-3 5-1 2-3 0-2-2-3zM86 41l-14 4-8 4-6 4-9 10-5 9-3 10-1 10 0 45 1 3 2 1 3 0 3-3 1-51 2-9 4-8 4-6 5-4 10-6 9-3 6-1 15-1 3-3-1-4-2-2zM698 55l-5 2-4 3-3 3-3 5-2 6-1 11 0 3 3 2 3 0 2-2 2-13 3-6 4-4 7-3 1-2 0-3-1-1-2-1zM1258 61l-11 2-11 4-12 7-7 6-6 8-4 9-2 9 2 8 4 7 5 4 8 2 6-1 3-1 5-3 9-11 4-4 7-3 7-1 5 2 4 3 3 6-2 7-3 5-6 6-40 32-14 14-6 9-3 8-1 10 1 9 3 6 5 6 8 4 8 2 76 1 8-1 8-2 6-3 4-3 3-4 3-6 2-7-1-7-2-7-3-5-7-5-8-2-14 0-19 2-9 0-1-1 32-26 9-9 8-11 4-9 3-10 0-7-1-7-2-9-4-8-6-8-7-6-9-5-11-4-10-2zM1056 97l-9 3-8 4-8 6-6 7-5 8-4 11-2 8 2 3 4 1 3-2 3-12 4-8 5-7 6-5 10-6 8-2 9-1 3-2 0-3-2-3-3-1zM239 98l-9 2-12 5-6 4-8 7-6 8-4 8-4 13 1 3 2 1 2 1 3-2 3-9 4-8 5-7 7-7 8-5 7-3 13-2 3-1 1-2 0-2-1-3-3-1zM365 98l-8 2-12 5-7 5-7 7-5 7-5 11-3 10 1 2 1 2 4 1 2-2 6-16 6-9 6-6 12-7 6-2 11-1 2-2 2-3-2-3-2-1zM599 98l-9 2-9 4-8 5-7 7-6 8-5 10-3 11 2 4 3 1 3-2 6-16 6-9 6-6 12-7 6-2 12-1 2-2 1-4-3-3zM846 99l-6 2-5 3-5 7-2 5-2 11 0 27 1 2 2 2 3 0 2-3 1-27 2-10 4-7 3-2 6-2 2-3 0-2-2-3zM905 99l-6 2-4 3-4 4-4 7-3 12 0 20 1 2 2 2 3-1 3-2 0-19 1-6 3-7 4-5 3-2 5-2 2-2 0-3-1-2-2-1z"/></svg>
+      <svg id="load-toy" class="toy" viewBox="-529 -668 1058 1255" preserveAspectRatio="none" aria-hidden="true"><defs><path id="load-outline" fill-rule="evenodd" clip-rule="evenodd" d="M336 -668l-15 1-15 5-13 6-13 9-9 10-9 12-4 10-11 26-5 9-5 5-5 4-6 3-7 2-11 1-13-1-58-13-26-5-27-3-26-2-26-1-53-1-28 1-28 2-27 3-26 4-24 5-24 6-23 7-22 7-32 14-31 17-28 18-27 22-25 23-22 26-21 28-19 31-13 26-13 27-11 29-11 32-10 35-9 37-9 40-7 41-7 39-4 38-4 37-2 36-1 36 0 36 2 36 3 35 4 32 5 30 6 29 7 27 8 26 9 25 10 23 11 23 12 20 14 20 14 18 16 18 17 16 18 15 19 14 20 12 20 10 21 9 21 8 23 7 24 6 25 5 27 4 29 3 38 2 45 2 58 1 59-1 42-1 36-2 32-3 30-4 23-5 22-5 21-6 20-7 19-7 19-9 18-10 17-10 16-11 15-12 15-14 14-14 13-15 12-16 11-17 11-18 11-20 9-21 9-22 8-24 6-24 6-26 6-27 4-28 3-30 3-31 1-31 1-32 0-31-2-32-2-32-4-32-7-51-9-52-11-51-12-46-11-35-11-32-15-35-22-43-5-13-3-13-1-11-1-11 0-61 1-14 7-72-1-13-2-12-5-13-7-11-9-11-10-9-11-7-13-6-13-3zM331 -597l7 0 7 2 6 2 6 4 5 5 4 6 3 7 1 7 0 7-2 7-2 6-4 6-6 5-6 4-6 3-7 1-7 0-7-2-6-2-6-4-5-5-4-6-3-7-1-7 0-7 2-7 2-6 4-6 5-5 6-4 7-3zM-137 -450l-58 0-41 3-34 4-14 2-14 4-12 3-11 5-9 5-9 6-7 7-7 7-6 9-4 9-5 13-4 16-3 19-1 23-1 42 0 117 1 81 1 18 2 15 2 14 3 12 5 11 4 9 6 9 7 8 9 7 9 6 11 5 12 5 15 4 15 3 17 3 20 2 36 2 50 1 270 0 57 0 40-2 33-2 26-4 24-5 20-7 8-4 8-5 8-6 6-6 5-6 5-7 4-8 4-8 5-18 4-24 1-22 1-31 0-165 0-34-1-23-2-19-3-17-4-14-6-13-7-11-8-10-9-7-10-6-11-6-12-5-14-4-16-3-17-2-20-2-38-2-51-1zM-414 203a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM-269 203a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM-414 348a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM-269 348a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM-109 203a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM35 203a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM-109 348a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM35 348a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM195 203a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM340 203a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM195 348a37 37 0 1 0 74 0a37 37 0 1 0 -74 0zM340 348a37 37 0 1 0 74 0a37 37 0 1 0 -74 0z"/><clipPath id="load-shape"><use href="#load-outline"/></clipPath></defs><use class="toy-base" href="#load-outline"/><g clip-path="url(#load-shape)"><rect class="toy-fill" x="-529" y="-668" width="1058" height="1255"/></g></svg>
+      <div class="meter">
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="load-msg"><span class="fill"></span></div>
+        <p class="line"><span class="msg" id="load-msg"></span><span class="pct"></span></p>
+        <p class="note slow" hidden></p>
+        <div class="stalled" hidden><p class="note"></p><button type="button"></button></div>
+      </div>
+      <p class="say" aria-live="polite"></p>
+    </div>
     <div id="fail" hidden>
       <div class="card" role="alert">
         <p class="head"></p>
@@ -74,32 +111,167 @@
     <script>
       (() => {
         const T = {
-          en: ['The toy couldn’t start', 'This browser can’t draw it. It needs WebGL 2, which current Chrome, Safari, Firefox and Edge all have.', 'Part of it didn’t load. Check your connection and reload the page.', 'Reload'],
-          es: ['El juguete no pudo arrancar', 'Este navegador no puede dibujarlo. Necesita WebGL 2, que tienen las versiones actuales de Chrome, Safari, Firefox y Edge.', 'Una parte no se cargó. Revisa tu conexión y vuelve a cargar la página.', 'Volver a cargar'],
-          fr: ['Le jouet n’a pas pu démarrer', 'Ce navigateur ne peut pas l’afficher. Il faut WebGL 2, présent dans les versions récentes de Chrome, Safari, Firefox et Edge.', 'Une partie n’a pas pu se charger. Vérifiez votre connexion et rechargez la page.', 'Recharger'],
-          de: ['Das Spielzeug konnte nicht starten', 'Dieser Browser kann es nicht darstellen. Es braucht WebGL 2, das aktuelle Versionen von Chrome, Safari, Firefox und Edge haben.', 'Ein Teil wurde nicht geladen. Prüfe deine Verbindung und lade die Seite neu.', 'Neu laden'],
-          pt: ['O brinquedo não conseguiu iniciar', 'Este navegador não consegue desenhá-lo. Ele precisa de WebGL 2, presente nas versões atuais do Chrome, Safari, Firefox e Edge.', 'Uma parte não carregou. Verifique sua conexão e recarregue a página.', 'Recarregar'],
-          ja: ['おもちゃを起動できませんでした', 'このブラウザでは表示できません。WebGL 2 が必要です。最新の Chrome、Safari、Firefox、Edge で開いてください。', '一部を読み込めませんでした。接続を確認して、ページを再読み込みしてください。', '再読み込み'],
-          ko: ['장난감을 시작하지 못했어요', '이 브라우저에서는 그릴 수 없어요. WebGL 2가 필요해요. 최신 Chrome, Safari, Firefox, Edge에서 열어 주세요.', '일부를 불러오지 못했어요. 연결을 확인하고 페이지를 새로고침해 주세요.', '새로고침'],
-          zh: ['玩具无法启动', '这个浏览器无法显示它。它需要 WebGL 2，最新版的 Chrome、Safari、Firefox 和 Edge 都支持。', '有一部分没有加载成功。请检查网络连接，然后重新加载页面。', '重新加载'],
+          en: ['The toy couldn’t start', 'This browser can’t draw it. It needs WebGL 2, which current Chrome, Safari, Firefox and Edge all have.', 'Part of it didn’t load. Check your connection and reload the page.', 'Reload', 'Loading the toy', 'Almost there', 'Still coming, {mb} left.', 'Nothing has arrived for a while. Check your connection or reload the page.'],
+          es: ['El juguete no pudo arrancar', 'Este navegador no puede dibujarlo. Necesita WebGL 2, que tienen las versiones actuales de Chrome, Safari, Firefox y Edge.', 'Una parte no se cargó. Revisa tu conexión y vuelve a cargar la página.', 'Volver a cargar', 'Cargando el juguete', 'Ya casi está', 'Sigue llegando, faltan {mb}.', 'Hace un rato que no llega nada. Revisa tu conexión o vuelve a cargar la página.'],
+          fr: ['Le jouet n’a pas pu démarrer', 'Ce navigateur ne peut pas l’afficher. Il faut WebGL 2, présent dans les versions récentes de Chrome, Safari, Firefox et Edge.', 'Une partie n’a pas pu se charger. Vérifiez votre connexion et rechargez la page.', 'Recharger', 'Chargement du jouet', 'Presque prêt', 'Ça arrive, encore {mb}.', 'Plus rien n’arrive depuis un moment. Vérifiez votre connexion ou rechargez la page.'],
+          de: ['Das Spielzeug konnte nicht starten', 'Dieser Browser kann es nicht darstellen. Es braucht WebGL 2, das aktuelle Versionen von Chrome, Safari, Firefox und Edge haben.', 'Ein Teil wurde nicht geladen. Prüfe deine Verbindung und lade die Seite neu.', 'Neu laden', 'Das Spielzeug lädt', 'Fast fertig', 'Es kommt noch, {mb} fehlen.', 'Seit einer Weile kommt nichts mehr an. Prüfe deine Verbindung oder lade die Seite neu.'],
+          pt: ['O brinquedo não conseguiu iniciar', 'Este navegador não consegue desenhá-lo. Ele precisa de WebGL 2, presente nas versões atuais do Chrome, Safari, Firefox e Edge.', 'Uma parte não carregou. Verifique sua conexão e recarregue a página.', 'Recarregar', 'Carregando o brinquedo', 'Quase pronto', 'Ainda chegando, faltam {mb}.', 'Faz um tempo que nada chega. Verifique sua conexão ou recarregue a página.'],
+          ja: ['おもちゃを起動できませんでした', 'このブラウザでは表示できません。WebGL 2 が必要です。最新の Chrome、Safari、Firefox、Edge で開いてください。', '一部を読み込めませんでした。接続を確認して、ページを再読み込みしてください。', '再読み込み', 'おもちゃを読み込み中', 'もうすぐです', 'まだ読み込み中です。残り {mb}', 'しばらくデータが届いていません。接続を確認するか、ページを再読み込みしてください。'],
+          ko: ['장난감을 시작하지 못했어요', '이 브라우저에서는 그릴 수 없어요. WebGL 2가 필요해요. 최신 Chrome, Safari, Firefox, Edge에서 열어 주세요.', '일부를 불러오지 못했어요. 연결을 확인하고 페이지를 새로고침해 주세요.', '새로고침', '장난감을 불러오는 중', '거의 다 됐어요', '아직 오는 중이에요. {mb} 남았어요.', '한동안 아무것도 도착하지 않았어요. 연결을 확인하거나 페이지를 새로고침해 주세요.'],
+          zh: ['玩具无法启动', '这个浏览器无法显示它。它需要 WebGL 2，最新版的 Chrome、Safari、Firefox 和 Edge 都支持。', '有一部分没有加载成功。请检查网络连接，然后重新加载页面。', '重新加载', '正在加载玩具', '马上就好', '还在加载，还剩 {mb}。', '已经有一会儿没有收到任何内容了。请检查网络连接，或重新加载页面。'],
         };
         const TAGS = { en: 'en', es: 'es', fr: 'fr', de: 'de', pt: 'pt-BR', ja: 'ja', ko: 'ko', zh: 'zh-Hans' };
+        const SEL = { en: 132, es: 137, fr: 141, de: 138, pt: 152, ja: 128, ko: 122, zh: 113 };
+        const WIDE = { en: 3.76, es: 4.34, fr: 3.73, de: 4.47, pt: 3.98, ja: 4, ko: 3.46, zh: 2 };
+        const BODY = [-5.2894, 5.2894, -5.8756, 6.6788], HANG = [3.9406, 5.4406, 3.0537, 4.5537], LOGO = 1406 / 320;
         const root = document.documentElement;
         const stage = document.getElementById('stage');
-        const boot = document.getElementById('boot');
+        const load = document.getElementById('load');
         const fail = document.getElementById('fail');
         const card = fail.querySelector('.card');
         const button = fail.querySelector('button');
+        const $ = (s) => load.querySelector(s);
+        const logo = $('.logo'), box = $('.meter'), bar = $('.bar'), msg = $('.msg'), pct = $('.pct'), slow = $('.slow'), stalled = $('.stalled'), say = $('.say');
         const base = (tag) => String(tag || '').toLowerCase().split(/[-_]/)[0];
+        const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+        const saved = read('pocketling2.settings.v1') || {};
         const pick = () => {
-          try {
-            const s = JSON.parse(localStorage.getItem('pocketling2.settings.v1') || 'null');
-            if (s && T[s.lang]) return s.lang;
-          } catch (e) {}
+          if (T[saved.lang]) return saved.lang;
           for (const tag of navigator.languages || [navigator.language]) if (T[base(tag)]) return base(tag);
           return 'en';
         };
-        let lang = pick(), why = null, ready = false;
+        let lang = pick(), why = null, ready = false, phase = 'get', shown = 0, said = 0, toy = null, gave = false;
+        const fmt = (o) => { try { return new Intl.NumberFormat(TAGS[lang], o); } catch (e) { return new Intl.NumberFormat('en', o); } };
+        const safe = () => {
+          const cs = getComputedStyle(root), v = (n) => parseFloat(cs.getPropertyValue(n)) || 0;
+          return { t: v('--sat'), r: v('--sar'), b: v('--sab'), l: v('--sal') };
+        };
+        const predict = (w, h, sa) => {
+          const mx = Math.max, mn = Math.min, round = Math.round;
+          const X0 = mn(BODY[0], HANG[0]), X1 = mx(BODY[1], HANG[1]), Y0 = mn(BODY[2], HANG[2]), Y1 = mx(BODY[3], HANG[3]);
+          const frame = (p) => {
+            const l = mx(sa.l, p.l), r = mx(sa.r, p.r), t = mx(sa.t, p.t), b = mx(sa.b, p.b);
+            const fw = mx(60, w - l - r), fh = mx(60, h - t - b);
+            const pad = mn(28, mx(8, mn(fw, fh) * 0.03)), edge = p.r > sa.r ? pad : 6, side = fw < 480 ? 8 : pad;
+            const pv = pad + mx(0, fh - 520) * 0.07;
+            const s = mn((fw - 2 * side) / (BODY[1] - BODY[0]), (fw - side - edge) / (X1 - X0), (fh - 2 * pv) / (Y1 - Y0));
+            const cx = mx(mn(l + fw / 2 - ((X0 + X1) / 2) * s, w - r - edge - X1 * s, w - r - side - BODY[1] * s), l + side - BODY[0] * s);
+            const cy = mx(mn(t + fh / 2 + ((Y0 + Y1) / 2) * s, h - b - 4 + BODY[2] * s), t + 4 + BODY[3] * s);
+            return { l: cx + BODY[0] * s, t: cy - BODY[3] * s, r: cx + BODY[1] * s, b: cy - BODY[2] * s };
+          };
+          const hits = (a, b, q) => a.l < b.r + q && b.l - q < a.r && a.t < b.b + q && b.t - q < a.b;
+          const most = (a, b) => ({ t: mx(a.t, b.t || 0), r: mx(a.r, b.r || 0), b: mx(a.b, b.b || 0), l: mx(a.l, b.l || 0) });
+          const tall = (r) => r.b - r.t;
+          const obst = [{ l: sa.l + 12, t: sa.t + 12, r: sa.l + 108, b: sa.t + 60 }, { l: w - sa.r - 12 - SEL[lang], t: sa.t + 12, r: w - sa.r - 12, b: sa.t + 60 }];
+          const inside = (p) => obst.filter((o) => hits({ l: p.l, t: p.t, r: w - p.r, b: h - p.b }, o, 0));
+          const b0 = { t: sa.t, r: sa.r, b: sa.b, l: sa.l }, obs = inside(b0);
+          let cands = [{ p: b0, clear: true }];
+          if (obs.length) {
+            const strip = mx(...obs.map((o) => o.b)) + 8;
+            const lo = obs.filter((o) => o.l + o.r < w), ro = obs.filter((o) => o.l + o.r >= w);
+            const lc = lo.length ? mx(...lo.map((o) => o.r)) + 8 : 0, rc = ro.length ? w - mn(...ro.map((o) => o.l)) + 8 : 0, sd = mx(lc, rc);
+            cands = [b0, most(b0, { l: lc && sd, r: rc && sd }), most(b0, { l: lc, r: rc }), most(b0, { t: strip })].map((p) => ({ p, clear: !inside(p).length }));
+          }
+          const fits = cands.map((c) => ({ p: c.p, clear: c.clear, r: frame(c.p) })).filter((c) => !obst.some((o) => hits(c.r, o, 6)));
+          const big = (xs) => xs.reduce((a, b) => (tall(b.r) > tall(a.r) + 0.5 ? b : a));
+          const clear = fits.filter((c) => c.clear);
+          let best = clear.length ? big(clear) : null;
+          const any = fits.length ? big(fits) : null;
+          if (any && (!best || tall(any.r) > tall(best.r) * 1.04)) best = any;
+          let p = most(sa, best ? best.p : cands[cands.length - 1].p);
+          const mid = (p.t + h - p.b) / 2;
+          for (let i = 0; i < 3; i++) {
+            const r = frame(p), d = mid - (r.t + r.b) / 2;
+            if (Math.abs(d) < 1) break;
+            if (d > 0) p.t += 2 * d; else p.b -= 2 * d;
+          }
+          const px = round(mn(40, mx(31, 0.02 * mn(w, h) + 22)));
+          const cw = Math.ceil(WIDE[lang] * px + px * 1.98 + 10), ch = Math.ceil(px * 1.56 + 6);
+          const top = sa.t + 68, floor = h - sa.b - 14, r = frame(p);
+          let ok = floor - (r.b + 8) >= ch;
+          if (!ok) {
+            const low = mn(floor - ch, r.t + (r.b - r.t) * 0.74 - ch / 2);
+            ok = low < top ? r.t - 8 - top >= ch : r.l - 10 - (sa.l + 12) >= cw || w - sa.r - 12 - (r.r + 10) >= cw || r.t - 8 - top >= ch;
+          }
+          if (!ok) p = most(p, { b: h - floor + ch + 6 });
+          return frame({ t: round(p.t), r: round(p.r), b: round(p.b), l: round(p.l) });
+        };
+        const place = (base, glide) => {
+          const w = innerWidth, h = innerHeight, sa = safe(), mn = Math.min, mx = Math.max;
+          const clamp = (v, a, b) => mx(a, mn(b, v));
+          const top = sa.t + 68, bottom = h - sa.b, meter = mx(58, box.offsetHeight);
+          let r = base;
+          if (bottom - r.b < meter + 28 && r.l - sa.l < 190) {
+            const lift = mn(meter + 28 - (bottom - r.b), mx(0, r.t - top));
+            r = { l: r.l, t: r.t - lift, r: r.r, b: r.b - lift };
+          }
+          const cx = (r.l + r.r) / 2;
+          const above = r.t - top, below = bottom - r.b, left = r.l - sa.l;
+          let lw = 0, lx = 0, ly = 0, mw, mxp, my;
+          if (below >= meter + 28 && (above >= 56 || left < 190)) {
+            mw = mn(300, w - sa.l - sa.r - 48, mx(220, r.r - r.l));
+            mxp = clamp(cx - mw / 2, sa.l + 24, w - sa.r - 24 - mw);
+            my = r.b + mn(44, (below - meter) / 2);
+            if (above >= 40) {
+              lw = mn(280, w - sa.l - sa.r - 48, (above - 20) * LOGO * 0.62);
+              lx = clamp(cx - lw / 2, sa.l + 24, w - sa.r - 24 - lw);
+              ly = top + (above - lw / LOGO) / 2;
+            }
+          } else if (left >= 190) {
+            lw = mw = mn(300, left - 48);
+            lx = mxp = sa.l + (left - lw) / 2;
+            const group = lw / LOGO + 34 + meter;
+            ly = clamp((r.t + r.b) / 2 - group / 2, top, bottom - group - 16);
+            my = ly + lw / LOGO + 34;
+          } else {
+            mw = mn(300, w - sa.l - sa.r - 48);
+            mxp = (w - mw) / 2;
+            my = mx(r.b + 12, bottom - meter - 24);
+          }
+          const was = place.r;
+          if (glide && was && load.classList.contains('on')) {
+            const moved = Math.abs(was.l - r.l) + Math.abs(was.t - r.t) + Math.abs(was.r - r.r) + Math.abs(was.b - r.b);
+            if (moved > 1) {
+              load.classList.add('glide');
+              clearTimeout(place.timer);
+              place.until = performance.now() + 240;
+              place.timer = setTimeout(() => load.classList.remove('glide'), 260);
+            }
+          }
+          toy = base;
+          place.r = r;
+          const set = (k, v) => load.style.setProperty(k, `${Math.round(v * 10) / 10}px`);
+          set('--toy-x', r.l); set('--toy-y', r.t); set('--toy-w', r.r - r.l); set('--toy-h', r.b - r.t);
+          set('--logo-x', lx); set('--logo-y', ly); set('--logo-w', lw);
+          set('--meter-x', mxp); set('--meter-y', my); set('--meter-w', mw);
+          logo.classList.toggle('off', lw < 120);
+        };
+        const LAYOUT = 'pocketling2.layout.v1';
+        const spot = () => `${innerWidth}x${innerHeight} ${lang}`;
+        const guess = () => {
+          const m = read(LAYOUT), e = m && m[spot()];
+          if (Array.isArray(e) && e.length === 4 && e.every(Number.isFinite)) return { l: e[0], t: e[1], r: e[2], b: e[3] };
+          return predict(innerWidth, innerHeight, safe());
+        };
+        const keep = (r) => {
+          try {
+            const m = read(LAYOUT), all = m && typeof m === 'object' && !Array.isArray(m) ? m : {}, k = spot();
+            delete all[k];
+            all[k] = [r.l, r.t, r.r, r.b].map((v) => Math.round(v * 10) / 10);
+            const ks = Object.keys(all);
+            for (const x of ks.slice(0, Math.max(0, ks.length - 6))) delete all[x];
+            localStorage.setItem(LAYOUT, JSON.stringify(all));
+          } catch (e) {}
+        };
+        const text = () => {
+          const t = T[lang];
+          load.lang = TAGS[lang];
+          msg.textContent = phase === 'get' ? t[4] : t[5];
+          pct.textContent = phase === 'get' ? fmt({ style: 'percent', maximumFractionDigits: 0 }).format(shown / 100) : '';
+          stalled.querySelector('p').textContent = t[7];
+          stalled.querySelector('button').textContent = t[3];
+          slow.textContent = t[6].replace('{mb}', fmt({ style: 'unit', unit: 'megabyte', unitDisplay: 'short', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Math.max(0.1, left() / 1e6)).replace(/ /g, '\u00a0'));
+        };
         const paint = () => {
           const t = T[lang];
           card.lang = TAGS[lang];
@@ -108,40 +280,182 @@
           button.textContent = t[3];
           button.hidden = why === 'gl';
         };
+        const items = [];
+        let last = performance.now();
+        const left = () => items.reduce((a, it) => a + (it.done || it.failed ? 0 : Math.max(0, it.n - it.got) * it.w), 0);
+        let raf = 0;
+        const tick = () => { if (!raf) raf = requestAnimationFrame(update); };
+        const announce = (s) => { say.textContent = s; };
+        const setPhase = (p) => {
+          if (phase === p) return;
+          phase = p;
+          load.dataset.phase = p;
+          if (p === 'build') {
+            setPhase.at = performance.now();
+            bar.removeAttribute('aria-valuenow');
+            slow.hidden = true;
+            stalled.hidden = true;
+            announce(T[lang][5]);
+          }
+        };
+        function update() {
+          raf = 0;
+          if (why || ready) return;
+          let a = 0, t = 0, busy = false;
+          for (const it of items) {
+            const n = Math.max(it.n, it.got);
+            a += Math.min(it.got, n) * it.w;
+            t += n * it.w;
+            if (!it.done && !it.failed) busy = true;
+          }
+          if (!busy) setPhase('build');
+          if (phase === 'get') {
+            const p = Math.min(99, Math.floor((t ? a / t : 0) * 100));
+            if (p > shown) shown = p;
+            bar.setAttribute('aria-valuenow', String(shown));
+            load.style.setProperty('--p', String(shown / 100));
+            const step = Math.floor(shown / 25) * 25;
+            if (step > said) { said = step; announce(`${T[lang][4]}, ${fmt({ style: 'percent' }).format(step / 100)}`); }
+          } else load.style.setProperty('--p', '1');
+          text();
+        }
         const show = (reason) => {
           if (ready || why) return;
           why = reason;
-          boot.remove();
+          load.remove();
+          root.classList.remove('loading');
           root.dataset.state = 'failed';
           fail.hidden = false;
           paint();
         };
         button.addEventListener('click', () => location.reload());
+        stalled.querySelector('button').addEventListener('click', () => location.reload());
         new MutationObserver(() => {
           if (T[base(root.lang)]) lang = base(root.lang);
           if (why) paint();
+          else if (!ready) text();
         }).observe(root, { attributes: true, attributeFilter: ['lang'] });
-        new MutationObserver((_, o) => {
-          if (!stage.classList.contains('ready')) return;
-          ready = true;
-          o.disconnect();
-          if (why) {
-            why = null;
-            fail.hidden = true;
-            delete root.dataset.state;
-          }
-          boot.classList.add('gone');
-          setTimeout(() => boot.remove(), 700);
-        }).observe(stage, { attributes: true, attributeFilter: ['class'] });
         addEventListener('error', (e) => {
           const t = e.target;
-          if (t === window || (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && /stylesheet|modulepreload/.test(t.rel))))) show('load');
+          if (t === window || (t && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && /stylesheet|preload/.test(t.rel))))) show('load');
         }, true);
         addEventListener('unhandledrejection', () => show('load'));
         let gl = null;
         try { gl = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
         if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
-        else show('gl');
+        else { show('gl'); return; }
+        root.classList.add('loading');
+        root.lang = TAGS[lang];
+        place(guess(), false);
+        const M = (() => { try { return __LOAD__; } catch (e) { return null; } })();
+        const early = new Map();
+        const href = (p) => new URL(p, document.baseURI).href;
+        const real = window.fetch;
+        const grab = (it) => {
+          it.got = 0; it.done = false; it.failed = false;
+          const keep = it.kind === 1;
+          it.p = real.call(window, it.url, { credentials: 'same-origin', priority: 'low' }).then(async (r) => {
+            if (!r.ok) throw new Error(`${r.status}`);
+            const parts = [], rd = r.body && r.body.getReader ? r.body.getReader() : null;
+            if (rd) {
+              for (;;) {
+                const x = await rd.read();
+                if (x.done) break;
+                if (keep) parts.push(x.value);
+                it.got += x.value.byteLength;
+                last = performance.now();
+                tick();
+              }
+            } else {
+              const b = new Uint8Array(await r.arrayBuffer());
+              if (keep) parts.push(b);
+              it.got += b.byteLength;
+            }
+            it.done = true;
+            last = performance.now();
+            tick();
+            const headers = {};
+            for (const k of ['content-type', 'etag', 'last-modified']) { const v = r.headers.get(k); if (v) headers[k] = v; }
+            return { body: keep ? new Blob(parts) : null, status: r.status, statusText: r.statusText, headers };
+          });
+          it.p.catch(() => { it.failed = true; tick(); });
+        };
+        const res = (name) => {
+          for (const it of items) if (it.kind === 0 && !it.done && (!name || it.url === name)) { it.got = it.n; it.done = true; last = performance.now(); }
+          tick();
+        };
+        if (M) {
+          const scene = M.scenes[saved.scene] ? saved.scene : M.scene;
+          for (const [p, n, z, kind] of M.files) items.push({ url: href(p), n, w: z / n, kind, got: 0, done: false });
+          for (const [p, n, z] of M.scenes[scene] || []) items.push({ url: href(p), n, w: z / n, kind: 2, got: 0, done: false });
+          for (const it of items) if (it.kind) { early.set(it.url, it); grab(it); }
+          try { new PerformanceObserver((list) => { for (const e of list.getEntries()) res(e.name); }).observe({ type: 'resource', buffered: true }); } catch (e) {}
+          window.fetch = function (input, init) {
+            try {
+              const req = typeof Request === 'function' && input instanceof Request ? input : null;
+              const url = href(req ? req.url : String(input));
+              const it = early.get(url);
+              const method = String((init && init.method) || (req && req.method) || 'GET').toUpperCase();
+              if (it && it.kind === 1 && method === 'GET') {
+                early.delete(url);
+                res();
+                const make = (x) => new Response(x.body, { status: x.status, statusText: x.statusText, headers: x.headers });
+                return it.p.then(make, () => { grab(it); return it.p.then(make); });
+              }
+            } catch (e) {}
+            return real.call(window, input, init);
+          };
+        }
+        const meterOn = () => load.classList.add('meter-on');
+        setTimeout(() => { if (phase === 'get' && !ready) meterOn(); }, 150);
+        const timer = setInterval(() => {
+          if (ready || why) { clearInterval(timer); return; }
+          const now = performance.now();
+          if (phase === 'get') {
+            const stuck = now - last > 15000, late = now > 8000 && !stuck;
+            if (late && slow.hidden) { slow.hidden = false; meterOn(); text(); announce(slow.textContent); if (toy) place(toy, true); }
+            if (stuck !== !stalled.hidden) {
+              stalled.hidden = !stuck;
+              if (stuck) { slow.hidden = true; meterOn(); announce(T[lang][7]); }
+              if (toy) place(toy, true);
+            }
+            text();
+          } else if (now - setPhase.at > 1000) meterOn();
+        }, 500);
+        update();
+        load.classList.add('on');
+        addEventListener('resize', () => { if (!ready && !why && !gave) place(guess(), true); });
+        document.addEventListener('toybounds', (e) => {
+          const b = e.detail;
+          if (ready || why || !b || !(b.right > b.left)) return;
+          gave = true;
+          place({ l: b.left, t: b.top, r: b.right, b: b.bottom }, true);
+        });
+        let lit = false, over = false;
+        const finish = () => {
+          if (over) return;
+          over = true;
+          setTimeout(() => {
+            root.classList.remove('loading');
+            load.classList.add('gone');
+            setTimeout(() => load.remove(), 450);
+          }, Math.max(0, (place.until || 0) - performance.now()));
+        };
+        document.addEventListener('toylit', () => { lit = true; if (ready) finish(); });
+        new MutationObserver((_, o) => {
+          if (!stage.classList.contains('ready')) return;
+          o.disconnect();
+          ready = true;
+          if (why) {
+            why = null;
+            fail.hidden = true;
+            delete root.dataset.state;
+          }
+          clearInterval(timer);
+          if (gave) keep(toy);
+          if (lit || !gave) finish();
+          else setTimeout(finish, 600);
+        }).observe(stage, { attributes: true, attributeFilter: ['class'] });
       })();
     </script>
     <script type="module" src="/src/main.ts"></script>

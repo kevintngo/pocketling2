@@ -81,6 +81,9 @@ export class App {
     window.visualViewport?.addEventListener('resize', () => this.relayout());
     addEventListener('keydown', (e) => this.onKey(e));
     requestAnimationFrame(() => this.relayout());
+    for (const link of document.querySelectorAll<HTMLLinkElement>('link[as="style"]')) {
+      link.addEventListener('load', () => requestAnimationFrame(() => this.relayout()));
+    }
   }
 
   get settings(): Settings { return this.store.get(); }
@@ -115,6 +118,7 @@ export class App {
       else panels.toggle(id);
     };
     toy.setCharms(s.charms);
+    this.watchFirstDraw(pet);
 
     this.noteChoices(s);
     this.progress.subscribe((c) => this.onProgress(c));
@@ -289,6 +293,26 @@ export class App {
     this.insets = { top: round(ins.top), right: round(ins.right), bottom: round(ins.bottom), left: round(ins.left) };
     toy.setInsets(this.insets);
     this.caption.relayout();
+    this.noteBounds(toy);
+  }
+
+  private watchFirstDraw(pet: PetScreen) {
+    const lit = () => document.dispatchEvent(new Event('toylit'));
+    try {
+      const update = pet.update;
+      pet.update = (dt: number) => {
+        const drew = update.call(pet, dt);
+        if (drew) { pet.update = update; lit(); }
+        return drew;
+      };
+    } catch {
+      lit();
+    }
+  }
+
+  private noteBounds(toy: Toy) {
+    const b = toy.bounds();
+    if (b.right > b.left && b.bottom > b.top) document.dispatchEvent(new CustomEvent('toybounds', { detail: b }));
   }
 
   private centered(ins: Insets, h: number, probe: (ins: Insets) => Rect) {
