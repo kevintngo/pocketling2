@@ -70,6 +70,7 @@ export interface PetScreen {
   readonly cells: { readonly x: number; readonly y: number };
   readonly backlight: number;
   readonly needs: Needs;
+  readonly firstFrame: Promise<void>;
   onEvent: ((event: PetEvent) => void) | null;
   update(dt: number): boolean;
   key(id: ActionKey, down: boolean): void;

@@ -101,6 +101,22 @@ export function dropLinkGeometry() {
   return linkGeo;
 }
 
+export interface CharmPiece {
+  geometry: BufferGeometry;
+  matrix: Matrix4;
+  name: string;
+}
+
+export function charmHardware(frame: HangFrame, links: number): CharmPiece[] {
+  const out: CharmPiece[] = [{ geometry: jumpRingGeometry(), matrix: new Matrix4().makeTranslation(0, frame.hangLen + JUMP.R - JUMP.wire, 0), name: 'jumpring' }];
+  let y = frame.hangLen + 2 * JUMP.R - 2 * JUMP.wire - DROP.wire + DROP.half;
+  for (let k = 0; k < links; k++) {
+    out.push({ geometry: dropLinkGeometry(), matrix: new Matrix4().makeRotationY(Math.PI / 4 + (k % 2) * (Math.PI / 2)).setPosition(0, y, 0), name: 'link' });
+    y += DROP_PITCH;
+  }
+  return out;
+}
+
 export interface CharmView {
   group: Group;
   meshes: Mesh[];
@@ -155,24 +171,14 @@ export function buildCharm(model: CharmModel, mats: CharmMaterials, frame: HangF
     inner.add(mesh);
     meshes.push(mesh);
   }
-  const ring = new Mesh(jumpRingGeometry(), mat('steel'));
-  ring.name = model.id + ':jumpring';
-  ring.frustumCulled = false;
-  ring.position.set(0, frame.hangLen + JUMP.R - JUMP.wire, 0);
-  ring.updateMatrix();
-  group.add(ring);
-  meshes.push(ring);
-  let y = frame.hangLen + 2 * JUMP.R - 2 * JUMP.wire - DROP.wire + DROP.half;
-  for (let k = 0; k < links; k++) {
-    const link = new Mesh(dropLinkGeometry(), mat('steel'));
-    link.name = model.id + ':link';
-    link.frustumCulled = false;
-    link.position.set(0, y, 0);
-    link.rotation.set(0, Math.PI / 4 + (k % 2) * (Math.PI / 2), 0);
-    link.updateMatrix();
-    group.add(link);
-    meshes.push(link);
-    y += DROP_PITCH;
+  for (const piece of charmHardware(frame, links)) {
+    const mesh = new Mesh(piece.geometry, mat('steel'));
+    mesh.name = model.id + ':' + piece.name;
+    mesh.frustumCulled = false;
+    piece.matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
+    mesh.updateMatrix();
+    group.add(mesh);
+    meshes.push(mesh);
   }
   const materials: Material[] = [...byKind.values(), ...extra];
   return {

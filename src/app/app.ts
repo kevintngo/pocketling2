@@ -58,6 +58,10 @@ export class App {
 
     this.selector = new LangSelect(this.texts, () => this.lang.lang, (l) => this.store.set({ lang: l }));
     this.badge = new LevelBadge(this.binder(), this.progress, () => this.panels?.toggle('stats'));
+    if (document.documentElement.classList.contains('loading')) {
+      this.badge.hold();
+      document.addEventListener('loadergone', () => this.badge.release(), { once: true });
+    }
     this.caption = new Caption((cw, ch) => captionSpot(innerWidth, this.capIns, this.occupied(this.insets), this.topLine(), this.floor, cw, ch));
     this.levelups = new LevelUpCards(() => this.lang, this.thumbs, (k, id) => this.panels?.open(k, id));
     this.levelups.onChange = () => this.relayout();
@@ -118,7 +122,7 @@ export class App {
       else panels.toggle(id);
     };
     toy.setCharms(s.charms);
-    this.watchFirstDraw(pet);
+    void pet.firstFrame.then(() => document.dispatchEvent(new Event('toylit')));
 
     this.noteChoices(s);
     this.progress.subscribe((c) => this.onProgress(c));
@@ -294,20 +298,6 @@ export class App {
     toy.setInsets(this.insets);
     this.caption.relayout();
     this.noteBounds(toy);
-  }
-
-  private watchFirstDraw(pet: PetScreen) {
-    const lit = () => document.dispatchEvent(new Event('toylit'));
-    try {
-      const update = pet.update;
-      pet.update = (dt: number) => {
-        const drew = update.call(pet, dt);
-        if (drew) { pet.update = update; lit(); }
-        return drew;
-      };
-    } catch {
-      lit();
-    }
   }
 
   private noteBounds(toy: Toy) {

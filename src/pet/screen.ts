@@ -31,6 +31,8 @@ export class Screen {
   readonly strip: Strip;
   readonly thumbs: Thumbs;
   readonly api: PetScreen;
+  private firstShown: (() => void) | null = null;
+  private readonly firstFrame = new Promise<void>((done) => { this.firstShown = done; });
   brain: Brain | null = null;
   world: World | null = null;
   look: Look;
@@ -206,7 +208,9 @@ export class Screen {
     if (this.photoWait && (b.photoHeld || this.time - this.photoWait.t > 2.5 || !(b.act && b.act.name === 'photo'))) this.takePhoto();
 
     if (!changed && !this.stripDirty) return false;
-    return this.draw();
+    const drew = this.draw();
+    if (drew && this.firstShown) { this.firstShown(); this.firstShown = null; }
+    return drew;
   }
 
   private stepBrain() {
@@ -505,6 +509,7 @@ export class Screen {
       cells: { x: W, y: H },
       get backlight() { return self.backlight; },
       get needs() { return self.needs(); },
+      firstFrame: this.firstFrame,
       get onEvent() { return self.onEvent; },
       set onEvent(f) { self.onEvent = f; },
       update: (dt) => this.update(dt),

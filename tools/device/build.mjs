@@ -12,6 +12,10 @@ const OUT = path.join(ROOT, 'public/assets/pocketling.glb');
 
 const ERROR = Number(process.env.ERR ?? 0.0015);
 const NORMAL_WEIGHT = Number(process.env.NW ?? 0.04);
+const POSITION_BITS = Number(process.env.POSITION_BITS ?? 14);
+const NORMAL_BITS = Number(process.env.NORMAL_BITS ?? 12);
+const LENS_NORMAL_BITS = Number(process.env.LENS_NORMAL_BITS ?? 16);
+const MESHOPT = 'KHR_meshopt_compression';
 
 const t0 = performance.now();
 await MeshoptEncoder.ready;
@@ -130,7 +134,7 @@ const parts = NAMES.filter((n) => results.has(n)).map((n) => results.get(n));
 
 function optimise(p) {
   const I = new Uint32Array(p.indices);
-  const [remap, unique] = MeshoptEncoder.reorderMesh(I, true, false);
+  const [remap, unique] = MeshoptEncoder.reorderMesh(I, true, true);
   const P = new Float32Array(unique * 3), N = new Float32Array(unique * 3), B = new Uint8Array(unique * 4);
   for (let v = 0; v < remap.length; v++) {
     const r = remap[v];
@@ -144,8 +148,8 @@ function optimise(p) {
 function writeGlb(file) {
   const json = {
     asset: { version: '2.0', generator: 'pocketling tools/device/build.mjs' },
-    extensionsUsed: ['KHR_mesh_quantization', 'EXT_meshopt_compression'],
-    extensionsRequired: ['KHR_mesh_quantization', 'EXT_meshopt_compression'],
+    extensionsUsed: ['KHR_mesh_quantization', MESHOPT],
+    extensionsRequired: ['KHR_mesh_quantization', MESHOPT],
     scene: 0,
     scenes: [{ name: 'pocketling', nodes: [], extras: { dims: runtimeDims() } }],
     nodes: [], meshes: [], accessors: [], bufferViews: [], buffers: [],
@@ -160,16 +164,16 @@ function writeGlb(file) {
     if (pad) { bin.push(new Uint8Array(pad)); binLen += pad; }
     return off;
   };
-  const view = (u8, count, stride, mode, target) => {
+  const view = (u8, count, stride, mode, target, filter) => {
     const bv = { buffer: 0, byteLength: u8.byteLength };
     if (target) bv.target = target;
     if (mode === 'ATTRIBUTES') bv.byteStride = stride;
-    const enc = MeshoptEncoder.encodeGltfBuffer(u8, count, stride, mode);
+    const enc = MeshoptEncoder.encodeGltfBuffer(u8, count, stride, mode, 1);
     bv.buffer = 1;
     bv.byteOffset = fallbackLen;
     fallbackLen += u8.byteLength + ((4 - (u8.byteLength % 4)) % 4);
     const off = pushBin(enc);
-    bv.extensions = { EXT_meshopt_compression: { buffer: 0, byteOffset: off, byteLength: enc.byteLength, byteStride: stride, count, mode } };
+    bv.extensions = { [MESHOPT]: { buffer: 0, byteOffset: off, byteLength: enc.byteLength, byteStride: stride, count, mode, ...(filter ? { filter } : {}) } };
     json.bufferViews.push(bv);
     return json.bufferViews.length - 1;
   };
@@ -181,23 +185,28 @@ function writeGlb(file) {
     for (let v = 0; v < n; v++) for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], p.positions[v * 3 + c]); hi[c] = Math.max(hi[c], p.positions[v * 3 + c]); }
     const centre = lo.map((l, c) => (l + hi[c]) / 2);
     const ext = Math.max(...hi.map((h, c) => (h - lo[c]) / 2), 1e-4);
-    const q = 32767 / ext;
-    const pos = new Int16Array(n * 4), nor = new Int16Array(n * 4);
-    const qmin = [32767, 32767, 32767], qmax = [-32767, -32767, -32767];
+    const top = (1 << (POSITION_BITS - 1)) - 1;
+    const q = top / ext;
+    const pos = new Int16Array(n * 4), unit = new Float32Array(n * 4);
+    const qmin = [top, top, top], qmax = [-top, -top, -top];
     for (let v = 0; v < n; v++) {
       for (let c = 0; c < 3; c++) {
-        const iv = Math.max(-32767, Math.min(32767, Math.round((p.positions[v * 3 + c] - centre[c]) * q)));
+        const iv = Math.max(-top, Math.min(top, Math.round((p.positions[v * 3 + c] - centre[c]) * q)));
         pos[v * 4 + c] = iv;
         qmin[c] = Math.min(qmin[c], iv); qmax[c] = Math.max(qmax[c], iv);
-        nor[v * 4 + c] = Math.round(Math.max(-1, Math.min(1, p.normals[v * 3 + c])) * 32767);
       }
+      const nx = p.normals[v * 3], ny = p.normals[v * 3 + 1], nz = p.normals[v * 3 + 2], l = Math.hypot(nx, ny, nz) || 1;
+      unit[v * 4] = nx / l; unit[v * 4 + 1] = ny / l; unit[v * 4 + 2] = nz / l;
     }
+    const bits = p.name === 'lens' ? LENS_NORMAL_BITS : NORMAL_BITS;
+    const nStride = bits > 8 ? 8 : 4;
+    const nor = MeshoptEncoder.encodeFilterOct(unit, n, nStride, bits);
     const big = n > 65535;
     const idx = big ? new Uint32Array(p.indices) : new Uint16Array(p.indices);
     const prim = {
       attributes: {
         POSITION: accessor({ bufferView: view(new Uint8Array(pos.buffer), n, 8, 'ATTRIBUTES', 34962), componentType: 5122, count: n, type: 'VEC3', min: qmin, max: qmax }),
-        NORMAL: accessor({ bufferView: view(new Uint8Array(nor.buffer), n, 8, 'ATTRIBUTES', 34962), componentType: 5122, normalized: true, count: n, type: 'VEC3' }),
+        NORMAL: accessor({ bufferView: view(nor, n, nStride, 'ATTRIBUTES', 34962, 'OCTAHEDRAL'), componentType: nStride === 8 ? 5122 : 5120, normalized: true, count: n, type: 'VEC3' }),
         _BAKE: accessor({ bufferView: view(p.bake, n, 4, 'ATTRIBUTES', 34962), componentType: 5121, normalized: true, count: n, type: 'VEC4' }),
       },
       indices: accessor({ bufferView: view(new Uint8Array(idx.buffer), idx.length, big ? 4 : 2, 'TRIANGLES', 34963), componentType: big ? 5125 : 5123, count: idx.length, type: 'SCALAR' }),
@@ -208,7 +217,7 @@ function writeGlb(file) {
     json.scenes[0].nodes.push(json.nodes.length - 1);
   }
   json.buffers.push({ byteLength: binLen });
-  json.buffers.push({ byteLength: fallbackLen, extensions: { EXT_meshopt_compression: { fallback: true } } });
+  json.buffers.push({ byteLength: fallbackLen, extensions: { [MESHOPT]: { fallback: true } } });
 
   let jsonBytes = Buffer.from(JSON.stringify(json));
   const jpad = (4 - (jsonBytes.length % 4)) % 4;

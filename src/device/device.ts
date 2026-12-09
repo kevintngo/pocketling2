@@ -18,7 +18,7 @@ import { Chain, CHAIN, GRAVITY } from './chain';
 import { Rig } from './rig';
 import { Sound } from './sound';
 import { KeyPrint } from './print';
-import { Charms, type CharmHost, type CharmSetOptions } from './charms';
+import { Charms, type CharmHost, type CharmSetOptions, type CharmShapes } from './charms';
 
 const DIST = 70;
 const EASE = 6;
@@ -66,11 +66,15 @@ export class Device implements Toy {
   readonly charmHost: CharmHost;
   inspect: { zoom: number; at: [number, number] | null } = { zoom: 1, at: null };
   private charms: Charms | null = null;
-  private charmsReady: Promise<boolean> = Promise.resolve(false);
+  private charmsReady: Promise<boolean> | null = null;
+  private shapesReady: Promise<void> | null = null;
+  private charmUrls = { glb: '', shapes: '' };
   private charmSet: CharmSet = [];
+  private placed = false;
   private hovered: KeyId | null = null;
   private charmBox: Box | null = null;
-  private measuredAt = -1;
+  private charmKey: string | null = null;
+  private charmWait = 0;
   private post: Post | null = null;
   private backdrop!: Backdrop;
   private lcd!: Lcd;
@@ -133,9 +137,12 @@ export class Device implements Toy {
 
   async load(url: string) {
     const env = (this.scene.environment = buildStudio(this.renderer, 512));
-    const charms = new Charms(this.renderer, env);
+    const charms = (this.charms = new Charms(this.renderer, env));
     charms.object.renderOrder = 1;
-    this.charmsReady = charms.load(new URL('charms.glb', url).href).then(() => true, () => false);
+    this.scene.add(charms.object);
+    this.charmUrls = { glb: new URL('charms.glb', url).href, shapes: new URL('charms.json', url).href };
+    const wear = this.charmSet.some(Boolean);
+    const shapes = wear ? this.loadShapes() : null;
     const model = await loadModel(url);
     const dims = (this.dims = model.dims);
     this.proxy = makeProxy(dims);
@@ -180,23 +187,56 @@ export class Device implements Toy {
     this.chain = new Chain(mats.chain, dims.HOLE, dims.HOLE_R, this.proxy, CHAIN.count);
     this.chain.gravity.set(0, GRAVITY * Math.cos(CHAIN.lean), GRAVITY * Math.sin(CHAIN.lean));
     this.scene.add(this.chain.group);
+    this.rig.update(0);
     this.applyPose();
     this.chain.reset(this.pivot.matrixWorld, 4);
     this.chain.sync();
+    if (shapes) await shapes;
+    this.placeCharms();
     this.bindInput();
     this.resize();
     this.renderer.compile(this.scene, this.camera);
-    if (await this.charmsReady) {
-      this.charms = charms;
-      this.scene.add(charms.object);
-      charms.set(this.charmSet);
-      this.charmHost.ringPosition.copy(this.chain.ringPosition);
-      this.charmHost.ringVelocity.set(0, 0, 0);
-      charms.step(0, this.charmHost);
-      this.measureCharms();
-      this.measuredAt = performance.now();
-      this.dirty = true;
-    }
+    if (this.charmSet.some(Boolean)) void this.loadCharms();
+  }
+
+  loadCharms(): Promise<boolean> {
+    const charms = this.charms;
+    if (!charms) return Promise.resolve(false);
+    this.charmsReady ??= (async () => {
+      void this.loadShapes();
+      try {
+        await charms.load(this.charmUrls.glb);
+        this.dirty = true;
+        return true;
+      } catch {
+        this.charmsReady = null;
+        return false;
+      }
+    })();
+    return this.charmsReady;
+  }
+
+  private loadShapes(): Promise<void> {
+    this.shapesReady ??= fetch(this.charmUrls.shapes)
+      .then((r) => (r.ok ? (r.json() as Promise<CharmShapes>) : null))
+      .then((s) => { if (s) this.charms?.prepare(s); }, () => { this.shapesReady = null; });
+    return this.shapesReady;
+  }
+
+  private placeCharms() {
+    const charms = this.charms!;
+    charms.set(this.charmSet, { instant: true });
+    this.charmHost.ringPosition.copy(this.chain.ringPosition);
+    this.charmHost.ringVelocity.set(0, 0, 0);
+    charms.step(0, this.charmHost);
+    this.measureCharms();
+    this.charmKey = charms.settled ? this.wornKey() : null;
+    this.placed = true;
+    this.dirty = true;
+  }
+
+  private wornKey() {
+    return this.charmSet.map((c) => c ?? '').join(',');
   }
 
   get environment(): Texture | null { return this.scene.environment; }
@@ -234,7 +274,10 @@ export class Device implements Toy {
 
   setCharms(charms: CharmSet, options?: CharmSetOptions) {
     this.charmSet = [...charms];
-    this.charms?.set(this.charmSet, options);
+    if (this.placed && this.charms) {
+      if (this.charmSet.some(Boolean)) void this.loadCharms();
+      this.charms.set(this.charmSet, options);
+    }
     this.dirty = true;
   }
 
@@ -261,7 +304,7 @@ export class Device implements Toy {
   }
 
   async charmThumb(id: CharmId, px: number): Promise<Blob> {
-    if (this.charms || (await this.charmsReady)) return this.charms!.thumb(id, px);
+    if (await this.loadCharms()) return this.charms!.thumb(id, px);
     const n = Math.max(1, Math.round(px));
     const c = document.createElement('canvas');
     c.width = n; c.height = n;
@@ -335,12 +378,18 @@ export class Device implements Toy {
     host.ringPosition.copy(this.chain.ringPosition);
     host.ringVelocity.copy(this.chain.ringVelocity);
     let charmsMoving = false;
-    if (this.charms) {
-      charmsMoving = this.charms.step(dt, host);
-      this.backdrop.setCasters(this.charms.casters());
-      if (this.chain.asleep && this.atHome() && now - this.measuredAt > 600) {
-        this.measuredAt = now;
-        this.measureCharms();
+    const charms = this.charms;
+    if (charms && this.placed) {
+      charmsMoving = charms.step(dt, host);
+      this.backdrop.setCasters(charms.casters());
+      const key = this.wornKey();
+      if (key !== this.charmKey) {
+        if (!this.charmWait || charms.waiting) this.charmWait = now;
+        if ((charms.settled || now - this.charmWait > 4000) && !charms.waiting && this.chain.asleep && this.atHome()) {
+          this.measureCharms();
+          this.charmKey = key;
+          this.charmWait = 0;
+        }
       }
     }
     if (this.stepFrame(dt)) this.dirty = true;
@@ -399,11 +448,9 @@ export class Device implements Toy {
   }
 
   private measureCharms() {
-    const inv = new Matrix4().copy(this.pivot.matrixWorld).invert();
-    const all = new Box3();
-    for (const g of this.charms?.object.children ?? []) if (g.visible) all.union(new Box3().setFromObject(g, true).applyMatrix4(inv));
+    const all = this.charms?.bounds(new Matrix4().copy(this.pivot.matrixWorld).invert()) ?? null;
     let cur: Box | null = null;
-    if (!all.isEmpty()) {
+    if (all) {
       cur = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity, z: 0 };
       for (let i = 0; i < 8; i++) {
         const z = i & 4 ? all.max.z : all.min.z, f = DIST / (DIST - z);
@@ -412,13 +459,10 @@ export class Device implements Toy {
         cur.y0 = Math.min(cur.y0, y); cur.y1 = Math.max(cur.y1, y);
       }
     }
+    const next = cur && { x0: cur.x0 - CHARM_PAD, x1: cur.x1 + CHARM_PAD, y0: cur.y0 - CHARM_PAD, y1: cur.y1 + CHARM_PAD, z: 0 };
     const prev = this.charmBox;
-    if (cur && prev) {
-      const inside = cur.x0 >= prev.x0 && cur.x1 <= prev.x1 && cur.y0 >= prev.y0 && cur.y1 <= prev.y1;
-      const slack = Math.max(cur.x0 - prev.x0, prev.x1 - cur.x1, cur.y0 - prev.y0, prev.y1 - cur.y1);
-      if (inside && slack < 3 * CHARM_PAD) return;
-    } else if (cur === prev) return;
-    this.charmBox = cur && { x0: cur.x0 - CHARM_PAD, x1: cur.x1 + CHARM_PAD, y0: cur.y0 - CHARM_PAD, y1: cur.y1 + CHARM_PAD, z: 0 };
+    if (next === prev || (next && prev && next.x0 === prev.x0 && next.x1 === prev.x1 && next.y0 === prev.y0 && next.y1 === prev.y1)) return;
+    this.charmBox = next;
     this.resizePending = true;
   }
 

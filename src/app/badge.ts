@@ -8,6 +8,8 @@ export class LevelBadge {
   private readonly num: HTMLSpanElement;
   private readonly fill: HTMLSpanElement;
   private flashTimer = 0;
+  private held = false;
+  private owed = false;
 
   constructor(private readonly texts: Binder, private readonly progress: ProgressTracker, onOpen: () => void) {
     const word = el('span', 'badge-word');
@@ -28,10 +30,21 @@ export class LevelBadge {
 
   setExpanded(on: boolean) { this.root.setAttribute('aria-expanded', on ? 'true' : 'false'); }
 
+  hold() { this.held = true; }
+
+  release() {
+    if (!this.held) return;
+    this.held = false;
+    const owed = this.owed;
+    this.owed = false;
+    this.update(owed);
+  }
+
   update(gained: boolean) {
     this.num.textContent = String(this.progress.level);
-    this.fill.style.transform = `scaleX(${this.progress.fraction.toFixed(4)})`;
     this.texts.apply();
+    if (this.held) { this.owed ||= gained; return; }
+    this.fill.style.transform = `scaleX(${this.progress.fraction.toFixed(4)})`;
     if (!gained || reducedMotion()) return;
     this.root.classList.remove('flash');
     void this.root.offsetWidth;

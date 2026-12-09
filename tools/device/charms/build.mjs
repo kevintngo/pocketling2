@@ -12,9 +12,14 @@ import { CHARM_DEFS } from './shapes.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../../..');
 const OUT = path.join(ROOT, 'public/assets/charms.glb');
+const SHAPES = path.join(ROOT, 'public/assets/charms.json');
 const CACHE = path.join(ROOT, 'node_modules/.cache/charms');
 const ERROR = 0.0015;
 const KIND_ORDER = ['gloss', 'rubber', 'dough', 'enamel', 'gold', 'brass', 'steel', 'pearl', 'acrylic', 'gem'];
+const POSITION_BITS = Number(process.env.POSITION_BITS ?? 14);
+const NORMAL_BITS = Number(process.env.NORMAL_BITS ?? 12);
+const HULL_DIRS = 128;
+const MESHOPT = 'KHR_meshopt_compression';
 
 const t0 = performance.now();
 await MeshoptEncoder.ready;
@@ -71,7 +76,7 @@ function merge(parts) {
     for (let i = 0; i < p.indices.length; i++) I[oi + i] = p.indices[i] + ov;
     ov += n; oi += p.indices.length;
   }
-  const [remap, unique] = MeshoptEncoder.reorderMesh(I, true, false);
+  const [remap, unique] = MeshoptEncoder.reorderMesh(I, true, true);
   const P2 = new Float32Array(unique * 3), N2 = new Float32Array(unique * 3), B2 = new Uint8Array(unique * 4), C2 = new Uint8Array(unique * 4);
   for (let v = 0; v < remap.length; v++) {
     const r = remap[v];
@@ -82,10 +87,34 @@ function merge(parts) {
   return { positions: P2, normals: N2, bake: B2, paint: C2, indices: I };
 }
 
+function hull(parts) {
+  const g = Math.PI * (3 - Math.sqrt(5));
+  const picked = new Set();
+  const all = parts.map((p) => p.positions);
+  for (let i = 0; i < HULL_DIRS; i++) {
+    const y = 1 - (2 * (i + 0.5)) / HULL_DIRS, r = Math.sqrt(1 - y * y), x = Math.cos(g * i) * r, z = Math.sin(g * i) * r;
+    let best = -Infinity, at = '';
+    all.forEach((P, k) => {
+      for (let v = 0; v < P.length; v += 3) {
+        const d = P[v] * x + P[v + 1] * y + P[v + 2] * z;
+        if (d > best) { best = d; at = `${k}:${v}`; }
+      }
+    });
+    picked.add(at);
+  }
+  return [...picked].sort().flatMap((key) => {
+    const [k, v] = key.split(':').map(Number);
+    return [0, 1, 2].map((c) => +all[k][v + c].toFixed(2));
+  });
+}
+
 const meshes = [];
 const meta = {};
+const hulls = {};
 for (const d of CHARM_DEFS) {
   const entry = cached.get(d.id);
+  const order = (r) => d.parts.findIndex((p) => p.name === r.part);
+  entry.parts.sort((a, b) => order(a) - order(b));
   const kinds = [...new Set(entry.parts.map((p) => p.kind))].sort((a, b) => KIND_ORDER.indexOf(a) - KIND_ORDER.indexOf(b));
   let tris = 0;
   for (const k of kinds) {
@@ -93,6 +122,7 @@ for (const d of CHARM_DEFS) {
     tris += m.indices.length / 3;
     meshes.push({ name: d.id + '-' + k, ...m });
   }
+  hulls[d.id] = hull(entry.parts);
   const pr = entry.props;
   meta[d.id] = {
     mass: +pr.mass.toFixed(4), com: pr.com.map((v) => +v.toFixed(4)), hang: pr.hang.map((v) => +v.toFixed(4)),
@@ -105,8 +135,8 @@ for (const d of CHARM_DEFS) {
 function writeGlb(file) {
   const json = {
     asset: { version: '2.0', generator: 'pocketling tools/device/charms/build.mjs' },
-    extensionsUsed: ['KHR_mesh_quantization', 'EXT_meshopt_compression'],
-    extensionsRequired: ['KHR_mesh_quantization', 'EXT_meshopt_compression'],
+    extensionsUsed: ['KHR_mesh_quantization', MESHOPT],
+    extensionsRequired: ['KHR_mesh_quantization', MESHOPT],
     scene: 0,
     scenes: [{ name: 'charms', nodes: [], extras: { charms: meta } }],
     nodes: [], meshes: [], accessors: [], bufferViews: [], buffers: [],
@@ -125,10 +155,10 @@ function writeGlb(file) {
     const bv = { buffer: 1, byteOffset: fallbackLen, byteLength: u8.byteLength };
     if (target) bv.target = target;
     if (mode === 'ATTRIBUTES') bv.byteStride = stride;
-    const enc = MeshoptEncoder.encodeGltfBuffer(u8, count, stride, mode);
+    const enc = MeshoptEncoder.encodeGltfBuffer(u8, count, stride, mode, 1);
     fallbackLen += u8.byteLength + ((4 - (u8.byteLength % 4)) % 4);
     const off = pushBin(enc);
-    bv.extensions = { EXT_meshopt_compression: { buffer: 0, byteOffset: off, byteLength: enc.byteLength, byteStride: stride, count, mode, ...(filter ? { filter } : {}) } };
+    bv.extensions = { [MESHOPT]: { buffer: 0, byteOffset: off, byteLength: enc.byteLength, byteStride: stride, count, mode, ...(filter ? { filter } : {}) } };
     json.bufferViews.push(bv);
     return json.bufferViews.length - 1;
   };
@@ -139,21 +169,26 @@ function writeGlb(file) {
     for (let v = 0; v < n; v++) for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], p.positions[v * 3 + c]); hi[c] = Math.max(hi[c], p.positions[v * 3 + c]); }
     const centre = lo.map((l, c) => (l + hi[c]) / 2);
     const ext = Math.max(...hi.map((h, c) => (h - lo[c]) / 2), 1e-4);
-    const q = 32767 / ext;
-    const pos = new Int16Array(n * 4), nor = new Int16Array(n * 4);
-    const qmin = [32767, 32767, 32767], qmax = [-32767, -32767, -32767];
-    for (let v = 0; v < n; v++) for (let c = 0; c < 3; c++) {
-      const iv = Math.max(-32767, Math.min(32767, Math.round((p.positions[v * 3 + c] - centre[c]) * q)));
-      pos[v * 4 + c] = iv;
-      qmin[c] = Math.min(qmin[c], iv); qmax[c] = Math.max(qmax[c], iv);
-      nor[v * 4 + c] = Math.round(Math.max(-1, Math.min(1, p.normals[v * 3 + c])) * 32767);
+    const top = (1 << (POSITION_BITS - 1)) - 1;
+    const q = top / ext;
+    const pos = new Int16Array(n * 4), unit = new Float32Array(n * 4);
+    const qmin = [top, top, top], qmax = [-top, -top, -top];
+    for (let v = 0; v < n; v++) {
+      for (let c = 0; c < 3; c++) {
+        const iv = Math.max(-top, Math.min(top, Math.round((p.positions[v * 3 + c] - centre[c]) * q)));
+        pos[v * 4 + c] = iv;
+        qmin[c] = Math.min(qmin[c], iv); qmax[c] = Math.max(qmax[c], iv);
+      }
+      const nx = p.normals[v * 3], ny = p.normals[v * 3 + 1], nz = p.normals[v * 3 + 2], l = Math.hypot(nx, ny, nz) || 1;
+      unit[v * 4] = nx / l; unit[v * 4 + 1] = ny / l; unit[v * 4 + 2] = nz / l;
     }
+    const nor = MeshoptEncoder.encodeFilterOct(unit, n, 8, NORMAL_BITS);
     const big = n > 65535;
     const idx = big ? new Uint32Array(p.indices) : new Uint16Array(p.indices);
     const prim = {
       attributes: {
         POSITION: accessor({ bufferView: view(new Uint8Array(pos.buffer), n, 8, 'ATTRIBUTES', 34962), componentType: 5122, count: n, type: 'VEC3', min: qmin, max: qmax }),
-        NORMAL: accessor({ bufferView: view(new Uint8Array(nor.buffer), n, 8, 'ATTRIBUTES', 34962), componentType: 5122, normalized: true, count: n, type: 'VEC3' }),
+        NORMAL: accessor({ bufferView: view(nor, n, 8, 'ATTRIBUTES', 34962, 'OCTAHEDRAL'), componentType: 5122, normalized: true, count: n, type: 'VEC3' }),
         _BAKE: accessor({ bufferView: view(p.bake, n, 4, 'ATTRIBUTES', 34962), componentType: 5121, normalized: true, count: n, type: 'VEC4' }),
         _PAINT: accessor({ bufferView: view(p.paint, n, 4, 'ATTRIBUTES', 34962), componentType: 5121, normalized: true, count: n, type: 'VEC4' }),
       },
@@ -165,7 +200,7 @@ function writeGlb(file) {
     json.scenes[0].nodes.push(json.nodes.length - 1);
   }
   json.buffers.push({ byteLength: binLen });
-  json.buffers.push({ byteLength: fallbackLen, extensions: { EXT_meshopt_compression: { fallback: true } } });
+  json.buffers.push({ byteLength: fallbackLen, extensions: { [MESHOPT]: { fallback: true } } });
   let jsonBytes = Buffer.from(JSON.stringify(json));
   const jpad = (4 - (jsonBytes.length % 4)) % 4;
   jsonBytes = Buffer.concat([jsonBytes, Buffer.alloc(jpad, 0x20)]);
@@ -181,6 +216,7 @@ function writeGlb(file) {
 }
 
 const size = writeGlb(OUT);
+fs.writeFileSync(SHAPES, JSON.stringify({ charms: meta, hulls }));
 console.log('');
 for (const d of CHARM_DEFS) {
   const m = meta[d.id];
@@ -189,3 +225,4 @@ for (const d of CHARM_DEFS) {
 const tris = meshes.reduce((a, p) => a + p.indices.length / 3, 0);
 const verts = meshes.reduce((a, p) => a + p.positions.length / 3, 0);
 console.log(`wrote ${path.relative(ROOT, OUT)}: ${(size / 1024).toFixed(0)} KB, ${verts} verts, ${tris} tris, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+console.log(`wrote ${path.relative(ROOT, SHAPES)}: ${(fs.statSync(SHAPES).size / 1024).toFixed(1)} KB, ${Object.values(hulls).reduce((a, h) => a + h.length / 3, 0)} hull points`);

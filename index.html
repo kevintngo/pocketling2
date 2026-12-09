@@ -123,7 +123,8 @@
         const TAGS = { en: 'en', es: 'es', fr: 'fr', de: 'de', pt: 'pt-BR', ja: 'ja', ko: 'ko', zh: 'zh-Hans' };
         const SEL = { en: 132, es: 137, fr: 141, de: 138, pt: 152, ja: 128, ko: 122, zh: 113 };
         const WIDE = { en: 3.76, es: 4.34, fr: 3.73, de: 4.47, pt: 3.98, ja: 4, ko: 3.46, zh: 2 };
-        const BODY = [-5.2894, 5.2894, -5.8756, 6.6788], HANG = [3.9406, 5.4406, 3.0537, 4.5537], LOGO = 1406 / 320;
+        const BODY = [-5.2894, 5.2894, -5.8756, 6.6788], LOGO = 1406 / 320;
+        const CHARMS = ['strawberry', 'heart', 'mushroom', 'clover', 'gem', 'dice', 'key', 'donut', 'rainbow', 'duck', 'shell', 'tumblenub'];
         const root = document.documentElement;
         const stage = document.getElementById('stage');
         const load = document.getElementById('load');
@@ -135,6 +136,18 @@
         const base = (tag) => String(tag || '').toLowerCase().split(/[-_]/)[0];
         const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
         const saved = read('pocketling2.settings.v1') || {};
+        const worn = (() => {
+          const o = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+          if (!('charms' in o) || !Array.isArray(o.charms)) return ['strawberry', null, null];
+          const seen = new Set();
+          return [0, 1, 2].map((i) => {
+            const c = o.charms[i];
+            if (!CHARMS.includes(c) || seen.has(c)) return null;
+            seen.add(c);
+            return c;
+          });
+        })();
+        const HANG = worn.some(Boolean) ? [3.9414, 6.9263, 0.0535, 4.5456] : [3.9414, 5.4414, 3.0456, 4.5456];
         const pick = () => {
           if (T[saved.lang]) return saved.lang;
           for (const tag of navigator.languages || [navigator.language]) if (T[base(tag)]) return base(tag);
@@ -246,8 +259,8 @@
           set('--meter-x', mxp); set('--meter-y', my); set('--meter-w', mw);
           logo.classList.toggle('off', lw < 120);
         };
-        const LAYOUT = 'pocketling2.layout.v1';
-        const spot = () => `${innerWidth}x${innerHeight} ${lang}`;
+        const LAYOUT = 'pocketling2.layout.v2';
+        const spot = () => `${innerWidth}x${innerHeight} ${lang} ${worn.map((c) => c || '-').join('+')}`;
         const guess = () => {
           const m = read(LAYOUT), e = m && m[spot()];
           if (Array.isArray(e) && e.length === 4 && e.every(Number.isFinite)) return { l: e[0], t: e[1], r: e[2], b: e[3] };
@@ -261,6 +274,7 @@
             const ks = Object.keys(all);
             for (const x of ks.slice(0, Math.max(0, ks.length - 6))) delete all[x];
             localStorage.setItem(LAYOUT, JSON.stringify(all));
+            localStorage.removeItem('pocketling2.layout.v1');
           } catch (e) {}
         };
         const text = () => {
@@ -319,10 +333,14 @@
           } else load.style.setProperty('--p', '1');
           text();
         }
+        const gone = () => {
+          load.remove();
+          document.dispatchEvent(new Event('loadergone'));
+        };
         const show = (reason) => {
           if (ready || why) return;
           why = reason;
-          load.remove();
+          gone();
           root.classList.remove('loading');
           root.dataset.state = 'failed';
           fail.hidden = false;
@@ -388,6 +406,7 @@
           const scene = M.scenes[saved.scene] ? saved.scene : M.scene;
           for (const [p, n, z, kind] of M.files) items.push({ url: href(p), n, w: z / n, kind, got: 0, done: false });
           for (const [p, n, z] of M.scenes[scene] || []) items.push({ url: href(p), n, w: z / n, kind: 2, got: 0, done: false });
+          if (M.charms && worn.some(Boolean)) items.push({ url: href(M.charms[0]), n: M.charms[1], w: M.charms[2] / M.charms[1], kind: 1, got: 0, done: false });
           for (const it of items) if (it.kind) { early.set(it.url, it); grab(it); }
           try { new PerformanceObserver((list) => { for (const e of list.getEntries()) res(e.name); }).observe({ type: 'resource', buffered: true }); } catch (e) {}
           window.fetch = function (input, init) {
@@ -438,7 +457,7 @@
           setTimeout(() => {
             root.classList.remove('loading');
             load.classList.add('gone');
-            setTimeout(() => load.remove(), 450);
+            setTimeout(gone, 450);
           }, Math.max(0, (place.until || 0) - performance.now()));
         };
         document.addEventListener('toylit', () => { lit = true; if (ready) finish(); });
